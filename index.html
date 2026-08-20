@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#0b3a53" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<title>Mekanik Ventilasyon KDS – Deneme v0.1.4</title>
+<style>
+:root{--bg:#f4f7f9;--card:#fff;--ink:#10212b;--muted:#5d6b73;--line:#d8e1e6;--primary:#0b5b7a;--primary2:#0b3a53;--good:#177245;--warn:#a65d00;--bad:#b42318;--info:#1261a0;--soft:#eef5f8}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.35}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--primary2),var(--primary));color:#fff;padding:14px 16px 12px;box-shadow:0 2px 12px #0002}
+header h1{font-size:18px;margin:0 0 3px} header .sub{font-size:12px;opacity:.88}
+main{max-width:980px;margin:auto;padding:12px 12px 96px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:14px;box-shadow:0 2px 8px #0000000a}
+h2{font-size:17px;margin:0 0 10px;color:var(--primary2)} h3{font-size:15px;margin:14px 0 8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}input,select,button,textarea{font:inherit} input[type=number],select{width:100%;padding:10px;border:1px solid #b9c7cf;border-radius:10px;background:#fff;color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.check{border:1px solid var(--line);padding:8px;border-radius:9px;background:#fbfcfd;font-size:13px}.check input{margin-right:6px}
+button{border:0;border-radius:10px;padding:10px 14px;background:var(--primary);color:#fff;font-weight:650;cursor:pointer}button.secondary{background:#e7eef2;color:var(--primary2)}button.danger{background:#9f1c15}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.result{margin-top:12px;border-left:6px solid var(--info);background:#f4f9fc;padding:13px 14px;border-radius:10px}.result.good{border-color:var(--good);background:#f1faf5}.result.warn{border-color:var(--bad);background:#fff1f0}.result.bad{border-color:var(--bad);background:#ffe9e7}.result h3{margin:0 0 8px;font-size:18px}.result.warn h3,.result.bad h3{color:var(--bad)}.decisionLine{margin-top:8px;font-size:16px;font-weight:750;line-height:1.4}.result.warn .decisionLine,.result.bad .decisionLine{color:#8f1711}.small{font-size:12px;color:var(--muted)}.rule{border-top:1px dashed #cbd5db;margin-top:10px;padding-top:9px;font-size:12px}.result.warn .rule,.result.bad .rule{border-top-color:#dca8a4}.pill{display:inline-block;padding:3px 8px;border-radius:999px;background:#e6f0f5;color:var(--primary2);font-size:12px;font-weight:700;margin:2px}.metric{font-size:22px;font-weight:800;color:var(--primary2)}.motto{margin-top:5px;font-size:14px;font-weight:750;font-style:italic;letter-spacing:.15px;color:#dbeaf0}.headerDisclaimer{margin-top:10px;padding:10px 12px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff16;font-size:12px;line-height:1.45;color:#fff}.headerDisclaimer b{font-size:12.5px}.criticalNote{color:var(--bad);font-weight:800}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}.nav button{background:#fff;color:#4c5c65;border-radius:0;padding:10px 3px;font-size:10px;font-weight:700}.nav button.active{color:var(--primary);background:#eef6f9}.tab{display:none}.tab.active{display:block}.hidden{display:none!important}.note{padding:9px 10px;border-radius:9px;background:var(--soft);font-size:12px;color:#314854}.dangerText{color:var(--bad);font-weight:750}.warnText{color:var(--warn);font-weight:750}.goodText{color:var(--good);font-weight:750}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.divider{height:1px;background:var(--line);margin:12px 0}.engine{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;background:#fff3f2;border:1px solid #ffd2cf;font-size:12px;font-weight:750}.engine.ok{background:#f1faf5;border-color:#b9e2ca;color:var(--good)}.dot{width:9px;height:9px;border-radius:50%;background:var(--bad);display:inline-block}.engine.ok .dot{background:var(--good)}.metrics4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}.metricbox{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fbfdfe}.metricbox .k{font-size:11px;color:var(--muted)}.metricbox .v{font-size:22px;font-weight:850;color:var(--primary2);margin-top:3px}.metricbox .u{font-size:11px;color:var(--muted)}
+@media(max-width:680px){.grid,.grid3,.checks,.metrics4{grid-template-columns:1fr}.card{padding:12px}.metric{font-size:20px}}
+@media print{header,.nav,.actions,.noPrint{display:none!important}main{padding:0}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mekanik Ventilasyon Karar Destek Sistemi</h1>
+  <div class="motto">Mekanik Ventilasyon Bilim Değil Sanattır</div>
+  <div class="headerDisclaimer"><b>Sorumluluk reddi beyanı:</b> Bu karar destek sistemi eğitim ve klinik karar desteği amacıyla hazırlanmıştır; hastaya özgü klinik değerlendirme, kurum protokolleri ve hekim kararının yerini almaz. Öneriler tek başına tedavi talimatı olarak yorumlanmamalıdır. <b>Klinisyen her ventilatör ayarı değişiminden sonra hastanın genel durumunu ve gaz değişimini değerlendirerek uygun gördüğü şekilde ayarları yenilemelidir.</b> Solunum mekaniği, hemodinamik tolerans ve klinik kötüleşme her basamakta yeniden değerlendirilmelidir; acil klinik bulgular KDS önerilerinin önüne geçer.</div>
+  <div class="sub" style="margin-top:7px">Deneme v0.1.4 • Anlık fizyopatolojik değerlendirme • Hasta verisi saklanmaz</div>
+</header>
+<main>
+<section id="tab-start" class="tab active">
+  <div class="card">
+    <h2>1 — Mevcut oksijen desteği ve ilk solunum desteği kararı</h2>
+    <div id="engineStatus" class="engine"><span class="dot"></span><span>JavaScript motoru henüz çalışmadı. Bu yazı değişmiyorsa dosya statik önizlemede açılmıştır; interaktif hesap için tarayıcı/HTTPS gerekir.</span></div>
+    <div class="note" style="margin-top:10px"><b>Amaç:</b> cihaz + O₂ akımından yaklaşık FiO₂; ardından SpO₂/SaO₂–FiO₂ ve PaO₂–FiO₂ oranlarını otomatik hesaplayıp hastanın fizyolojisine göre <b>tek bir solunum desteği önerisi</b> üretmek.</div>
+
+    <h3>Mevcut oksijen desteği</h3>
+    <div class="grid3">
+      <div><label>Oksijen uygulama yöntemi</label><select id="o2device"><option value="room">Oda havası</option><option value="nc">Nazal kanül</option><option value="simple">Basit yüz maskesi</option><option value="partial">Rezervuarlı maske (kısmi geri solumalı)</option><option value="nrb">Geri solumasız rezervuarlı maske</option><option value="known">FiO₂ biliniyor / başka sistem</option></select></div>
+      <div><label>O₂ akımı (L/dk)</label><input id="o2flow" type="number" step="0.5" min="0" inputmode="decimal" placeholder="örn. 4" /></div>
+      <div><label>FiO₂ (biliniyorsa)</label><input id="fio2manual" type="number" step="0.01" min="0.21" max="1" inputmode="decimal" placeholder="örn. 0.50" /></div>
+    </div>
+
+    <div class="metrics4">
+      <div class="metricbox"><div class="k">Yaklaşık FiO₂</div><div id="fioValue" class="v">—</div><div id="fioNote" class="u">Cihaz ve akımı girin</div></div>
+      <div class="metricbox"><div class="k">SpO₂/SaO₂ : FiO₂</div><div id="sfValue" class="v">—</div><div id="sfNote" class="u">Satürasyon girilince hesaplanır</div></div>
+      <div class="metricbox"><div class="k">PaO₂ : FiO₂</div><div id="pfValue" class="v">—</div><div id="pfNote" class="u">PaO₂ girilince hesaplanır</div></div>
+    </div>
+
+    <h3>Fizyoloji</h3>
+    <div class="grid3">
+      <div><label>Baskın klinik durum</label><select id="etiology"><option value="unknown">Belirsiz / henüz tanımlanmadı</option><option value="deNovo">De novo hipoksemik (pnömoni/ARDS şüphesi vb.)</option><option value="copd">KOAH alevlenmesi</option><option value="cpe">Kardiyojenik pulmoner ödem</option><option value="ohs">Obezite hipoventilasyon</option><option value="nmd">Nöromüsküler / göğüs duvarı</option><option value="other">Diğer</option></select></div>
+      <div><label>SpO₂ veya SaO₂ (%)</label><input id="spo2" type="number" min="50" max="100" step="1" inputmode="decimal" placeholder="örn. 90" /></div>
+      <div><label>PaO₂ (mmHg)</label><input id="pao2" type="number" min="20" max="700" step="1" inputmode="decimal" placeholder="örn. 62" /></div>
+      <div><label>Solunum sayısı (/dk)</label><input id="rr0" type="number" min="4" max="70" step="1" inputmode="numeric" /></div>
+      <div><label>PaCO₂ (mmHg)</label><input id="paco2" type="number" min="10" max="150" step="1" inputmode="decimal" /></div>
+      <div><label>pH</label><input id="ph" type="number" min="6.8" max="7.8" step="0.01" inputmode="decimal" /></div>
+      <div><label>HCO₃⁻ (mmol/L, opsiyonel)</label><input id="hco3" type="number" min="5" max="60" step="0.1" inputmode="decimal" /></div>
+    </div>
+
+    <h3>Klinik solunum eforu / güvenlik</h3>
+    <div class="checks">
+      <label class="check"><input id="stScm" type="checkbox">SCM inspiratuar aktivasyonu</label>
+      <label class="check"><input id="stAbd" type="checkbox">Abdominal ekspiratuar aktivite</label>
+      <label class="check"><input id="stParadox" type="checkbox">Torakoabdominal paradoks / tükenme</label>
+      <label class="check"><input id="stAirway" type="checkbox">Havayolunu koruyamama / belirgin bilinç bozukluğu</label>
+      <label class="check"><input id="stPeri" type="checkbox">Peri-arrest / ciddi hemodinamik instabilite</label>
+    </div>
+
+    <div class="actions"><button id="startAssessBtn" type="button">Hesapla ve solunum desteğini öner</button><button id="resetBtn" type="button" class="secondary">Tümünü sıfırla</button></div>
+    <div id="startResult" class="result warn"><h3>Önerilen solunum desteği</h3><div>Verileri girin. Yaklaşık FiO₂ ve oranlar yukarıda canlı hesaplanır; düğmeye basıldığında destek önerisi ayrıca kesinleştirilir.</div></div>
+  </div>
+  <div class="card">
+    <h2>Başlangıç karar kuralı</h2>
+    <div class="note"><b>Hipoksemik yol:</b> uygun hastada HFNO ilk ileri destek seçeneğidir. <b>Hiperkapnik asidoz:</b> etiyoloji ve kontrendikasyonlar uygun ise NIV önceliklidir. <b>Acil havayolu / tükenme / peri-arrest:</b> IMV değerlendirmesi önceliklidir. Kardiyojenik pulmoner ödemde CPAP/NIV yolu öne çıkar.</div>
+  </div>
+</section>
+
+<section id="tab-hfno" class="tab">
+  <div class="card">
+    <h2>2 — HFNO: hipoksemik solunum yetersizliği</h2>
+    <div class="grid3">
+      <div><label>HFNO akımı (L/dk)</label><input id="hfFlow" type="number" min="20" max="70" value="50" /></div>
+      <div><label>FiO₂</label><input id="hfFio2" type="number" min="0.21" max="1" step="0.01" value="0.50" /></div>
+      <div><label>SpO₂ (%)</label><input id="hfSpo2" type="number" min="50" max="100" /></div>
+      <div><label>RR (/dk)</label><input id="hfRr" type="number" min="4" max="70" /></div>
+      <div><label>Değerlendirme zamanı</label><select id="hfTime"><option value="other">Anlık / diğer</option><option value="2">2. saat</option><option value="6">6. saat</option><option value="12">12. saat</option></select></div>
+      <div><label>PaO₂ (opsiyonel)</label><input id="hfPao2" type="number" min="20" max="700" /></div>
+    </div>
+    <h3>Klinik solunum eforu</h3>
+    <div class="checks"><label class="check"><input id="hfScm" type="checkbox">SCM inspiratuar aktivasyonu</label><label class="check"><input id="hfAbd" type="checkbox">Abdominal ekspiratuar kas aktivasyonu</label><label class="check"><input id="hfParadox" type="checkbox">Torakoabdominal paradoks</label><label class="check"><input id="hfMental" type="checkbox">Yeni bilinç bozukluğu / tükenme bulgusu</label></div>
+    <div class="actions"><button onclick="assessHFNO()">HFNO değerlendir</button></div>
+    <div id="hfResult"></div>
+  </div>
+</section>
+
+<section id="tab-niv" class="tab">
+  <div class="card">
+    <h2>3 — NIV: endikasyon, güvenlik ve başarısızlık</h2>
+    <h3>NIV güvenlik kapısı</h3>
+    <div class="checks">
+      <label class="check"><input class="nivMajor" type="checkbox">Acil entübasyon gereksinimi</label>
+      <label class="check"><input class="nivMajor" type="checkbox">Havayolunu koruyamama</label>
+      <label class="check"><input class="nivMajor" type="checkbox">Kardiyorespiratuar arrest / peri-arrest</label>
+      <label class="check"><input class="nivMajor" type="checkbox">Maskeyi olanaksız kılan ciddi yüz travması/yanığı</label>
+      <label class="check"><input class="nivRelative" type="checkbox">Hemodinamik instabilite</label>
+      <label class="check"><input class="nivRelative" type="checkbox">Bol sekresyon / temizleyememe</label>
+      <label class="check"><input class="nivRelative" type="checkbox">Kusma / yüksek aspirasyon riski</label>
+      <label class="check"><input class="nivRelative" type="checkbox">Pnömotoraks / yakın üst GIS-havayolu cerrahisi</label>
+    </div>
+    <div class="divider"></div>
+    <div class="grid3">
+      <div><label>IPAP (cmH₂O)</label><input id="ipap" type="number" min="4" max="40" /></div>
+      <div><label>EPAP/PEEP (cmH₂O)</label><input id="epap" type="number" min="0" max="25" /></div>
+      <div><label>FiO₂</label><input id="nivFio2" type="number" min="0.21" max="1" step="0.01" /></div>
+      <div><label>PaO₂ (mmHg)</label><input id="nivPao2" type="number" min="20" max="700" /></div>
+      <div><label>PaCO₂ (mmHg)</label><input id="nivPaco2" type="number" min="10" max="150" /></div>
+      <div><label>pH</label><input id="nivPh" type="number" min="6.8" max="7.8" step="0.01" /></div>
+      <div><label>HR (/dk)</label><input id="nivHr" type="number" min="20" max="220" /></div>
+      <div><label>RR (/dk)</label><input id="nivRr" type="number" min="4" max="70" /></div>
+      <div><label>GCS (3–15)</label><input id="nivGcs" type="number" min="3" max="15" /></div>
+      <div><label>Ekshale VT (mL)</label><input id="nivVt" type="number" min="100" max="2000" /></div>
+      <div><label>Boy (cm)</label><input id="height" type="number" min="120" max="220" /></div>
+      <div><label>Cinsiyet (PBW)</label><select id="sex"><option value="m">Erkek</option><option value="f">Kadın</option></select></div>
+    </div>
+    <h3>Soluma şekli</h3>
+    <div class="checks"><label class="check"><input id="nivScm" type="checkbox">SCM aktivasyonu</label><label class="check"><input id="nivAbd" type="checkbox">Abdominal ekspiratuar aktivite</label><label class="check"><input id="nivParadox" type="checkbox">Torakoabdominal paradoks</label><label class="check"><input id="nivNoImprove" type="checkbox">Optimal NIV ≥1 saat; klinik/gazometrik düzelme yok</label></div>
+    <div class="actions"><button onclick="assessNIV()">NIV değerlendir</button></div>
+    <div id="nivResult"></div>
+  </div>
+  <div class="card">
+    <h2>ECCO₂R uygunluk kapısı</h2>
+    <div class="small">Rutin tedavi değildir. NIV başarısızlığında varsayılan eskalasyon IMV’dir; ECCO₂R yalnız seçilmiş, stabil, CO₂ eliminasyon problemi baskın hastada değerlendirilir.</div>
+    <div class="checks" style="margin-top:8px"><label class="check"><input id="eccAirway" type="checkbox">Havayolunu koruyor / bilinç uygun</label><label class="check"><input id="eccStable" type="checkbox">Hemodinamik stabil</label><label class="check"><input id="eccReversible" type="checkbox">Geri döndürülebilir neden / bridge hedefi</label><label class="check"><input id="eccAnticoag" type="checkbox">Sistemik antikoagülasyon uygulanabilir</label><label class="check"><input id="eccAccess" type="checkbox">Uygun vasküler erişim mümkün</label><label class="check"><input id="eccHypox" type="checkbox">Ağır hipoksemi temel problem değil</label></div>
+    <div class="actions"><button onclick="assessECCO2R()">ECCO₂R uygunluğunu değerlendir</button></div>
+    <div id="eccResult"></div>
+  </div>
+</section>
+
+<section id="tab-imv" class="tab">
+  <div class="card">
+    <h2>4 — Entübasyon sonrası: ARDS var mı?</h2>
+    <div class="checks"><label class="check"><input id="ardsTime" type="checkbox">Akut başlangıç / ≤1 hafta</label><label class="check"><input id="ardsImaging" type="checkbox">Bilateral opasiteler / aerasyon kaybı</label><label class="check"><input id="ardsOrigin" type="checkbox">Ödem esas olarak kardiyak/sıvı yükü ile açıklanmıyor</label><label class="check"><input id="ardsPeep" type="checkbox">PEEP ≥5 cmH₂O</label></div>
+    <div class="grid3" style="margin-top:10px">
+      <div><label>PaO₂ (mmHg)</label><input id="imvPao2" type="number" min="20" max="700" /></div>
+      <div><label>FiO₂</label><input id="imvFio2" type="number" min="0.21" max="1" step="0.01" /></div>
+      <div><label>Mevcut PEEP (cmH₂O)</label><input id="imvPeep" type="number" min="0" max="30" /></div>
+      <div><label>Boy (cm)</label><input id="imvHeight" type="number" min="120" max="220" /></div>
+      <div><label>Cinsiyet (PBW)</label><select id="imvSex"><option value="m">Erkek</option><option value="f">Kadın</option></select></div>
+      <div><label>Obstrüktif fizyoloji / auto-PEEP</label><select id="obstruct"><option value="no">Hayır</option><option value="yes">Evet</option></select></div>
+    </div>
+    <div class="actions"><button onclick="assessARDS()">ARDS / non-ARDS yolunu aç</button></div>
+    <div id="ardsResult"></div>
+  </div>
+
+  <div id="nonArdsCard" class="card hidden">
+    <h2>Non-ARDS invaziv ventilasyon</h2>
+    <div class="grid3"><div><label>Mod</label><select id="nonMode"><option>VCV</option><option>PCV</option><option>PRVC / dual-control</option></select></div><div><label>Ayarlanan VT (mL)</label><input id="nonVt" type="number" /></div><div><label>FiO₂</label><input id="nonFio2" type="number" min="0.21" max="1" step="0.01" /></div></div>
+    <div class="actions"><button onclick="assessNonARDS()">Başlangıç ayarlarını değerlendir</button></div><div id="nonResult"></div>
+  </div>
+
+  <div id="ardsCard" class="card hidden">
+    <h2>ARDS ventilasyon stratejisi</h2>
+    <div class="grid"><div><label>Strateji</label><select id="ardsStrategy" onchange="toggleStrategy()"><option value="lpv">Konvansiyonel akciğer koruyucu ventilasyon</option><option value="tcav">APRV / TCAV</option></select></div><div><label>Konvansiyonel mod</label><select id="ardsMode"><option>VCV</option><option>PCV</option><option>PRVC / dual-control</option></select></div></div>
+    <div id="lpvPanel">
+      <div class="grid3" style="margin-top:10px"><div><label>VT (mL)</label><input id="ardsVt" type="number" /></div><div><label>Pplat (cmH₂O)</label><input id="pplat" type="number" /></div><div><label>Total PEEP (cmH₂O)</label><input id="totalPeep" type="number" /></div><div><label>RR (/dk)</label><input id="ardsRr" type="number" /></div><div><label>I:E</label><select id="ie"><option value="1:1">1:1</option><option value="1:1.5">1:1,5</option><option value="1:2">1:2</option><option value="1:3">1:3</option></select></div><div><label>Ekspiratuar akım sıfıra dönüyor mu?</label><select id="expZero"><option value="yes">Evet</option><option value="no">Hayır</option></select></div></div>
+      <div class="checks" style="margin-top:10px"><label class="check"><input id="proneDone" type="checkbox">Prone uygulandı veya kontrendike</label><label class="check"><input id="optimalARDS" type="checkbox">Akciğer koruyucu MV + PEEP/FiO₂ optimize</label></div>
+      <div class="actions"><button onclick="assessLPV()">ARDS ayarlarını değerlendir</button></div><div id="lpvResult"></div>
+    </div>
+    <div id="tcavPanel" class="hidden">
+      <div class="grid3" style="margin-top:10px"><div><label>ARDS şiddeti</label><select id="tcavSeverity"><option value="mild">Hafif</option><option value="moderate">Orta</option><option value="severe">Ağır</option></select></div><div><label>Önceki Pplat/PIP (cmH₂O)</label><input id="tcavPrevP" type="number" /></div><div><label>Önceki RR (/dk)</label><input id="tcavPrevRr" type="number" /></div><div><label>Peak expiratory flow |FPE| (L/dk)</label><input id="fpe" type="number" /></div><div><label>Release sonu akım |FEE| (L/dk)</label><input id="fee" type="number" /></div><div><label>Release VT (mL)</label><input id="tcavVt" type="number" /></div></div>
+      <div class="actions"><button onclick="assessTCAV()">TCAV başlangıç desteği</button></div><div id="tcavResult"></div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-ecmo" class="tab">
+  <div class="card">
+    <h2>5 — VV-ECMO endikasyon ve uygunluk değerlendirmesi</h2>
+    <div class="note">Bu modül ECMO yönetimine geçmez; yalnız endikasyon ve kontrendikasyon/uygunluk değerlendirmesinde sonlanır.</div>
+    <div class="grid3" style="margin-top:10px"><div><label>P/F</label><input id="ecmoPf" type="number" min="20" max="400" /></div><div><label>pH</label><input id="ecmoPh" type="number" min="6.8" max="7.8" step="0.01" /></div><div><label>PaCO₂ (mmHg)</label><input id="ecmoPaco2" type="number" min="10" max="180" /></div><div><label>Pplat (cmH₂O)</label><input id="ecmoPplat" type="number" /></div><div><label>RR (/dk)</label><input id="ecmoRr" type="number" /></div><div><label>FiO₂</label><input id="ecmoFio2" type="number" min="0.21" max="1" step="0.01" /></div></div>
+    <h3>EOLIA süre kriterleri</h3>
+    <div class="note"><b>Süreyi belgeleyin:</b> Çok ağır ARDS için zaman eşiği ECMO endikasyon değerlendirmesinin parçasıdır.</div>
+    <div class="grid3" style="margin-top:10px">
+      <div><label>P/F &lt;50 mmHg süresi (saat)</label><input id="ecmoDur50" type="number" min="0" max="240" step="0.5" placeholder="örn. 3" /></div>
+      <div><label>P/F &lt;80 mmHg süresi (saat)</label><input id="ecmoDur80" type="number" min="0" max="240" step="0.5" placeholder="örn. 6" /></div>
+      <div><label>pH &lt;7,25 + PaCO₂ ≥60 süresi (saat)</label><input id="ecmoDurHyper" type="number" min="0" max="240" step="0.5" placeholder="örn. 6" /></div>
+    </div>
+    <div class="rule"><b>Süre kuralı:</b> P/F &lt;50 için &gt;3 saat; P/F &lt;80 için &gt;6 saat; pH &lt;7,25 + PaCO₂ ≥60 için &gt;6 saat. Bu zaman eşikleri EOLIA çok ağır ARDS kriterleridir.</div>
+    <h3>Ön koşullar</h3>
+    <div class="checks"><label class="check"><input id="ecmoReversible" type="checkbox">Akut ve potansiyel olarak geri döndürülebilir neden / uygun bridge</label><label class="check"><input id="ecmoOptimal" type="checkbox">Optimal konvansiyonel tedavi uygulanmış</label><label class="check"><input id="ecmoProne" type="checkbox">Prone uygulanmış veya kontrendike</label></div>
+    <h3>ELSO relatif kontrendikasyonları</h3>
+    <div class="checks"><label class="check"><input class="ecmoRel" type="checkbox">SSS kanaması</label><label class="check"><input class="ecmoRel" type="checkbox">Belirgin / geri dönüşsüz ciddi SSS hasarı</label><label class="check"><input class="ecmoRel" type="checkbox">Sistemik kanama</label><label class="check"><input class="ecmoRel" type="checkbox">Antikoagülasyon kontrendikasyonu</label><label class="check"><input class="ecmoRel" type="checkbox">İmmünsüpresyon</label><label class="check"><input class="ecmoRel" type="checkbox">İleri yaş / yüksek kırılganlık</label><label class="check"><input class="ecmoRel" type="checkbox">>7 gün Pplat >30 ve FiO₂ >0,90 ile MV</label></div>
+    <h3>Mutlak kontrendikasyon</h3><label class="check"><input id="ecmoAbsolute" type="checkbox">Yaşama/iyileşmeye veya uygun bridge’e olanak veren dekanülasyon planı olmadan beklenen non-recovery</label>
+    <div class="actions"><button onclick="assessECMO()">ECMO endikasyonunu değerlendir</button></div><div id="ecmoResult"></div>
+  </div>
+  <div class="card">
+    <h2>Kaynak çerçevesi</h2>
+    <div class="small">Global ARDS Definition; ESICM ARDS respiratory support guideline; NHLBI/ARDSNet ARMA–ALVEOLI/ALTA ventilasyon protokolleri; Duan ve ark. HACOR; ELSO Adult VV-ECMO Guideline; APRV/TCAV güncel uzman konsensüsü. Deneme sürümündeki bazı eşikler KDS güvenlik/yeniden değerlendirme eşikleridir; mutlak biyolojik sınır olarak yorumlanmamalıdır.</div>
+  </div>
+</section>
+</main>
+<nav class="nav noPrint">
+<button class="active" onclick="showTab('start',this)">Başlangıç</button><button onclick="showTab('hfno',this)">HFNO</button><button onclick="showTab('niv',this)">NIV</button><button onclick="showTab('imv',this)">IMV</button><button onclick="showTab('ecmo',this)">ECMO</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id); const num=id=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:null};
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function showTab(name,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));$('tab-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function box(cls,title,decision,why,rules){return `<div class="result ${cls}"><h3>${title}</h3><div class="decisionLine"><b>Karar:</b> ${decision}</div>${why?`<div style="margin-top:7px"><b>Gerekçe:</b> ${why}</div>`:''}${rules?`<div class="rule"><b>Kullanılan kural:</b> ${rules}</div>`:''}</div>`}
+function pbw(height,sex){if(!height)return null; return (sex==='f'?45.5:50)+0.91*(height-152.4)}
+function approxFiO2(device,flow,manual){
+  if(manual!==null && manual>=0.21 && manual<=1) return {v:manual,note:'Girilen FiO₂ kullanıldı.',warn:''};
+  if(device==='known') return {v:null,note:'FiO₂ değerini manuel girin.',warn:''};
+  if(device==='room') return {v:0.21,note:'Oda havası',warn:''};
+  if(flow===null) return {v:null,note:'O₂ akımını girin.',warn:''};
+  let v=null,note='',warn='';
+  if(device==='nc'){
+    if(flow<1||flow>6) warn='Nazal kanül yaklaşık hesabı 1–6 L/dk aralığı içindir.';
+    const f=Math.min(6,Math.max(1,flow)); v=0.20+0.04*f; note='Nazal kanül yaklaşık FiO₂';
+  }else if(device==='simple'){
+    if(flow<5) warn='Basit maskede <5 L/dk kullanılmamalıdır.';
+    const f=Math.min(10,Math.max(5,flow)); v=0.35+(f-5)*0.05; note='Basit maske yaklaşık FiO₂';
+  }else if(device==='partial'){
+    if(flow<6||flow>10) warn='Rezervuarlı kısmi geri solumalı maske için yaklaşık 6–10 L/dk aralığı kullanılır.';
+    const f=Math.min(10,Math.max(6,flow)); v=0.40+(f-6)*0.075; note='Rezervuarlı maske yaklaşık FiO₂';
+  }else if(device==='nrb'){
+    if(flow<10) warn='Geri solumasız maskede akım genellikle rezervuarı dolu tutacak düzeyde olmalıdır.';
+    const f=Math.min(15,Math.max(10,flow)); v=0.60+(f-10)*0.06; note='Geri solumasız maske yaklaşık FiO₂';
+  }
+  return {v:v===null?null:Math.min(0.90,v),note,warn};
+}
+function getStartData(){
+  return {device:$('o2device').value,flow:num('o2flow'),manual:num('fio2manual'),sat:num('spo2'),pa:num('pao2'),rr:num('rr0'),co2:num('paco2'),ph:num('ph'),eti:$('etiology').value,scm:$('stScm').checked,abd:$('stAbd').checked,paradox:$('stParadox').checked,airway:$('stAirway').checked,peri:$('stPeri').checked};
+}
+function computeStartState(d){
+  const f=approxFiO2(d.device,d.flow,d.manual), fio=f.v;
+  const pf=(fio!==null&&d.pa!==null)?d.pa/fio:null;
+  const sf=(fio!==null&&d.sat!==null)?d.sat/fio:null;
+  const hyperRisk=['copd','ohs','nmd'].includes(d.eti)||(d.co2!==null&&d.co2>45);
+  const targetLow=hyperRisk?88:92, targetHigh=hyperRisk?92:96;
+  const acuteHyper=d.co2!==null&&d.co2>45&&d.ph!==null&&d.ph<7.35;
+  const compensatedHyper=d.co2!==null&&d.co2>45&&d.ph!==null&&d.ph>=7.35;
+  const hyp=(pf!==null&&pf<=300)||(sf!==null&&sf<315)||(d.sat!==null&&d.sat<targetLow)||(d.pa!==null&&d.pa<60);
+  const targetMet=(d.sat===null||d.sat>=targetLow)&&(d.pa===null||d.pa>=60);
+  const effort=d.scm||d.abd||(d.rr!==null&&d.rr>=30);
+  const emergency=d.paradox||d.airway||d.peri;
+  let support='VERİ GİRİN',cls='warn',decision='Solunum desteği önermek için en az SpO₂/SaO₂ veya PaO₂ girin.',reason=[],rule='FiO₂ + gaz değişimi + klinik efor birlikte değerlendirilir.',tab=null;
+  if(fio===null) return {f,pf,sf,support:'ÖNCE FiO₂ BELİRLEYİN',cls:'warn',decision:'Cihaz/akım veya bilinen FiO₂ değerini girin.',reason,rule,tab,targetLow,targetHigh};
+  if(emergency){
+    support='IMV / ENDOTRAKEAL ENTÜBASYON'; cls='bad'; tab='imv'; decision='İleri solunum yetersizliği veya havayolu güvenliği sorunu nedeniyle invaziv ventilasyon gereksinimini değerlendirin.';
+    if(d.paradox)reason.push('torakoabdominal paradoks/tükenme'); if(d.airway)reason.push('havayolunu koruyamama/bilinç bozukluğu'); if(d.peri)reason.push('peri-arrest/hemodinamik instabilite');
+    rule='Acil havayolu, tükenme veya peri-arrest bulguları noninvaziv destek algoritmalarının önüne geçer.';
+  }else if(d.eti==='cpe' && (hyp||effort)){
+    support='CPAP / NIV'; cls='warn'; tab='niv'; decision='Kardiyojenik pulmoner ödem fenotipinde pozitif basınç desteği ön plandadır; NIV kontrendikasyonları kontrol edilmelidir.';
+    reason.push('kardiyojenik pulmoner ödem'); if(hyp)reason.push('hipoksemi'); if(effort)reason.push('artmış solunum eforu');
+    rule='Kardiyojenik pulmoner ödemde CPAP/NIV yolu öne çıkar.';
+  }else if(acuteHyper){
+    const severeMixed=(pf!==null&&pf<150&&effort)||d.ph<7.25;
+    if(severeMixed && !['copd','ohs','nmd'].includes(d.eti)){
+      support='IMV DEĞERLENDİRMESİ';cls='bad';tab='imv';decision='Belirgin hiperkapnik asidoz ile ağır hipoksemi/yüksek efor birlikte. NIV ile gecikme riskine karşı invaziv ventilasyon gereksinimini değerlendirin.';
+      rule='De novo ağır mikst solunum yetersizliğinde NIV başarısızlık riski yüksektir; klinik güvenlik önceliklidir.';
+    }else{
+      support='NIV'; cls=d.ph<7.25?'bad':'warn'; tab='niv'; decision='Akut/akut-kronik hiperkapnik respiratuar asidoz mevcut. NIV kontrendikasyonu yoksa NIV öncelikli solunum desteğidir.';
+      rule='PaCO₂ yüksekliği pH ile birlikte değerlendirilir; pH <7,35 respiratuar asidozda NIV yolu açılır.';
+    }
+    reason.push(`PaCO₂ ${d.co2.toFixed(0)} mmHg`,`pH ${d.ph.toFixed(2)}`); if(hyp)reason.push('eşlik eden hipoksemi'); if(effort)reason.push('artmış solunum eforu');
+  }else if(hyp){
+    if(d.eti==='cpe'){
+      support='CPAP / NIV';cls='warn';tab='niv';decision='Hipoksemi kardiyojenik pulmoner ödem fenotipinde; pozitif basınç desteğini değerlendirin.';rule='Kardiyojenik pulmoner ödemde CPAP/NIV önceliklidir.';
+    }else if(targetMet&&!effort&&fio<=0.30){
+      support='KONVANSİYONEL O₂';cls='good';decision='Düşük FiO₂ ile hedef oksijenasyon sağlanıyor ve yüksek solunum eforu yok. Konvansiyonel oksijeni hedefe göre titre ederek sürdürün.';rule='HFNO gereksinimi yalnız P/F veya S/F değerine değil mevcut oksijen ihtiyacı ve solunum eforuna da dayanır.';
+    }else{
+      support='HFNO';cls=(pf!==null&&pf<150)||effort?'bad':'warn';tab='hfno';decision='Hipoksemik solunum yetersizliğinde ilk ileri noninvaziv solunum desteği olarak HFNO önerilir.';rule='De novo akut hipoksemik solunum yetersizliğinde HFNO öncelikli ileri destek yoludur; kötüleşmede entübasyon geciktirilmez.';
+    }
+    if(pf!==null)reason.push(`P/F ${pf.toFixed(0)}`); if(sf!==null)reason.push(`S/F ${sf.toFixed(0)}`); if(d.sat!==null)reason.push(`satürasyon %${d.sat}`); if(effort)reason.push('artmış solunum eforu');
+  }else if(compensatedHyper){
+    support='KONTROLLÜ O₂ / GEREKİRSE HFNO';cls='warn';decision='Kompanse hiperkapni mevcut; akut respiratuar asidoz yok. Oksijeni hiperkapni riskine uygun hedefe göre titre edin.';reason.push(`PaCO₂ ${d.co2.toFixed(0)} mmHg`,`pH ${d.ph.toFixed(2)}`);rule='Asidozu olmayan hiperkapnide NIV kararı yalnız PaCO₂ yüksekliğine dayandırılmaz.';
+  }else if((d.sat!==null||d.pa!==null)&&!hyp){
+    support=fio>0.21?'MEVCUT / KONVANSİYONEL O₂':'EK SOLUNUM DESTEĞİ GEREKMİYOR';cls='good';decision=`Belirgin hipoksemik veya akut hiperkapnik solunum yetersizliği saptanmadı. Hedef satürasyon ${targetLow}–${targetHigh}% olacak şekilde oksijeni titre edin.`;rule='Oksijen hedef satürasyona göre titre edilir.';
+  }
+  return {f,pf,sf,support,cls,decision,reason,rule,tab,targetLow,targetHigh};
+}
+function renderStartMetrics(st){
+  const fio=st.f.v;
+  $('fioValue').textContent=fio===null?'—':`${Math.round(fio*100)}%`;
+  $('fioNote').textContent=fio===null?st.f.note:`FiO₂ ${fio.toFixed(2)} • ${st.f.note}${st.f.warn?' • '+st.f.warn:''}`;
+  $('sfValue').textContent=st.sf===null?'—':st.sf.toFixed(0);
+  $('sfNote').textContent=st.sf===null?'Satürasyon girilince hesaplanır':(getStartData().sat>97?'Hesaplandı; satürasyon >%97 iken yorum sınırlıdır.':'SpO₂/SaO₂ ÷ FiO₂');
+  $('pfValue').textContent=st.pf===null?'—':st.pf.toFixed(0);
+  $('pfNote').textContent=st.pf===null?'PaO₂ girilince hesaplanır':'PaO₂ ÷ FiO₂ (mmHg)';
+}
+function renderStartDecision(st){
+  const d=getStartData();
+  const pills=[]; if(st.f.v!==null)pills.push(`FiO₂ ${st.f.v.toFixed(2)}`); if(st.sf!==null)pills.push(`S/F ${st.sf.toFixed(0)}`); if(st.pf!==null)pills.push(`P/F ${st.pf.toFixed(0)}`); if(d.co2!==null)pills.push(`PaCO₂ ${d.co2.toFixed(0)}`); if(d.ph!==null)pills.push(`pH ${d.ph.toFixed(2)}`); if(d.rr!==null)pills.push(`RR ${d.rr}`);
+  $('startResult').className=`result ${st.cls}`;
+  $('startResult').innerHTML=`<h3>Önerilen solunum desteği: ${st.support}</h3><div class="row">${pills.map(x=>`<span class="pill">${x}</span>`).join('')}</div><div style="margin-top:8px"><b>Karar:</b> ${st.decision}</div>${st.reason.length?`<div style="margin-top:6px"><b>Gerekçe:</b> ${st.reason.join('; ')}.</div>`:''}<div class="rule"><b>Kullanılan kural:</b> ${st.rule}</div>`;
+}
+function updateStartDecision(showDecision=true){const st=computeStartState(getStartData());renderStartMetrics(st);if(showDecision)renderStartDecision(st);return st}
+function runSelfTest(){
+  const a=computeStartState({device:'nc',flow:4,manual:null,sat:90,pa:62,rr:32,co2:38,ph:7.42,eti:'deNovo',scm:true,abd:false,paradox:false,airway:false,peri:false});
+  const ok=a.f.v!==null&&Math.abs(a.f.v-0.36)<0.001&&Math.abs(a.pf-172.22)<1&&Math.abs(a.sf-250)<1&&a.support==='HFNO';
+  const el=$('engineStatus'); el.classList.toggle('ok',ok); el.querySelector('span:last-child').textContent=ok?'KDS motoru aktif • öz-test geçti: nazal kanül 4 L/dk → FiO₂ 0,36; P/F ≈172; S/F 250; öneri HFNO.':'KDS motoru çalışıyor ancak öz-test başarısız. Bu sürümü kullanmayın.';
+  return ok;
+}
+
+function assessHFNO(){const fio=num('hfFio2'),sp=num('hfSpo2'),rr=num('hfRr'),pa=num('hfPao2'); if(!fio||!sp||!rr){$('hfResult').innerHTML=box('warn','Eksik veri','FiO₂, SpO₂ ve RR girin.','','');return} const rox=(sp/fio)/rr,pf=pa?pa/fio:null; const effort=[$('hfScm').checked,$('hfAbd').checked,$('hfParadox').checked,$('hfMental').checked].filter(Boolean).length; let high=false,low=false,rule='ROX tek başına entübasyon kararı değildir; klinik solunum eforu ile birlikte yorumlanır.'; const t=$('hfTime').value;if(t==='2')high=rox<2.85; if(t==='6')high=rox<3.47;if(t==='12')high=rox<3.85;if(['2','6','12'].includes(t))low=rox>=4.88; let cls='warn',dec='HFNO yanıtını oksijenasyon + RR + SCM/WOB birlikte değerlendirin.'; if($('hfParadox').checked||$('hfMental').checked){cls='bad';dec='İleri solunum yetersizliği/tükenme alarmı: HFNO’yu artırmak yerine destek eskalasyonu ve IMV gereksinimini değerlendirin.'} else if(high||effort>=2){cls='bad';dec='HFNO başarısızlığı açısından yüksek risk: yüksek efor/ROX riski nedeniyle eskalasyon gereksinimini değerlendirin.'} else if(low&&effort===0){cls='good';dec='Mevcut anlık veriler HFNO toleransı/yanıtı lehine; hedef SpO₂’yi sağlayan en düşük FiO₂ ile sürdürün.'} const why=`ROX ${rox.toFixed(2)}${pf?`, P/F ${pf.toFixed(0)}`:''}; SCM ${$('hfScm').checked?'+':'−'}, abdominal aktivite ${$('hfAbd').checked?'+':'−'}, paradoks ${$('hfParadox').checked?'+':'−'}.`; $('hfResult').innerHTML=box(cls,'HFNO değerlendirmesi',dec,why,rule)}
+function hacor(hr,ph,gcs,pf,rr){let s=0;if(hr>120)s+=1;if(ph<7.25)s+=4;else if(ph<7.30)s+=3;else if(ph<7.35)s+=2;if(gcs<=10)s+=10;else if(gcs<=12)s+=5;else if(gcs<=14)s+=2;if(pf<=100)s+=6;else if(pf<=125)s+=5;else if(pf<=150)s+=4;else if(pf<=175)s+=3;else if(pf<=200)s+=2;if(rr>=46)s+=4;else if(rr>=41)s+=3;else if(rr>=36)s+=2;else if(rr>=31)s+=1;return s}
+function assessNIV(){const majors=[...document.querySelectorAll('.nivMajor')].filter(x=>x.checked).length,rels=[...document.querySelectorAll('.nivRelative')].filter(x=>x.checked).length; const ip=num('ipap'),ep=num('epap'),fio=num('nivFio2'),pa=num('nivPao2'),ph=num('nivPh'),co2=num('nivPaco2'),hr=num('nivHr'),rr=num('nivRr'),gcs=num('nivGcs'),vt=num('nivVt'),h=num('height'); if(majors){$('nivResult').innerHTML=box('bad','NIV güvenlik kapısı','Majör kontrendikasyon mevcut: NIV ile invaziv havayolunu geciktirmeyin; IMV gereksinimini değerlendirin.',`${majors} majör kontrendikasyon işaretli.`,'Majör NIV kontrendikasyonu diğer skor/ayarların önüne geçer.');return} if([ip,ep,fio,pa,ph,hr,rr,gcs].some(v=>v===null)){$('nivResult').innerHTML=box('warn','Eksik veri','IPAP, EPAP, FiO₂, PaO₂, pH, HR, RR ve GCS girin.','','');return} const ps=ip-ep,pf=pa/fio,p=pbw(h,$('sex').value),vtkg=(vt&&p)?vt/p:null,hs=hacor(hr,ph,gcs,pf,rr); const highP=ip>=25||ep>=10,eff=$('nivScm').checked||$('nivAbd').checked||$('nivParadox').checked; let risk=0;if(pf<150)risk++;if(highP)risk++;if(eff)risk++;if(vtkg&&vtkg>9)risk++;if(hs>5)risk+=2;if(rels)risk++; let cls='good',dec='NIV için anlık fizyolojik yanıt kabul edilebilir görünüyor; klinik izlem sürdürülmeli.'; if($('nivParadox').checked||gcs<=10){cls='bad';dec='NIV başarısızlığı/IMV yönünde güçlü güvenlik sinyali.'} else if(risk>=4){cls='bad';dec='NIV başarısızlığı açısından yüksek risk. Daha fazla basınç artırmak yerine IMV gereksinimini değerlendirin.'} else if(risk>=2){cls='warn';dec='NIV başarısızlığı riski artmış; optimizasyon ve erken yeniden değerlendirme gerekir.'} const why=`P/F ${pf.toFixed(0)}; IPAP/EPAP ${ip}/${ep} (PSV ${ps.toFixed(0)}); HACOR ${hs}; ${vtkg?`VTe ${vtkg.toFixed(1)} mL/kg PBW; `:''}SCM ${$('nivScm').checked?'+':'−'}${rels?`; ${rels} göreceli kontrendikasyon/advers özellik`:''}.`; let extra='';if(ep<4)extra+=' EPAP <4: tek devre/ekshalasyon portlu NIV sistemlerinde CO₂ rebreathing riski açısından ayarı gözden geçirin.';if(highP)extra+=' IPAP ≥25 ve/veya EPAP ≥10 yüksek destek yeniden değerlendirme eşiğidir; tek başına entübasyon eşiği değildir.';if(hs>5)extra+=' HACOR >5 (özellikle 1. saatte) yüksek NIV başarısızlığı riski göstergesidir.'; $('nivResult').innerHTML=box(cls,'NIV değerlendirmesi',dec,why,`P/F + NIV basınç gereksinimi + soluma paterni/VTe + HACOR birlikte değerlendirilir.${extra}`)}
+function assessECCO2R(){const ph=num('nivPh'),co2=num('nivPaco2'),pf=(num('nivPao2')&&num('nivFio2'))?num('nivPao2')/num('nivFio2'):null,noi=$('nivNoImprove').checked; const gates=['eccAirway','eccStable','eccReversible','eccAnticoag','eccAccess','eccHypox'].every(id=>$(id).checked); if(ph===null||co2===null){$('eccResult').innerHTML=box('warn','Eksik veri','NIV pH ve PaCO₂ değerlerini girin.','','');return} const trigger=(ph<=7.25)||(ph<7.30&&noi); if(trigger&&noi&&gates){$('eccResult').innerHTML=box('warn','ECCO₂R değerlendirme profili mevcut','Seçilmiş hastada ECCO₂R uygunluğu değerlendirilebilir; rutin NIV başarısızlığı tedavisi değildir.',`pH ${ph.toFixed(2)}, PaCO₂ ${co2.toFixed(0)}${pf?`, P/F ${pf.toFixed(0)}`:''}; optimal NIV’ye rağmen düzelme yok; güvenlik/uygunluk kapıları olumlu.`,'pH ≤7,25 veya 7,25–7,30 bölgesinde NIV yanıtsızlığı bir değerlendirme eşiğidir; mutlak endikasyon değildir. Ağır hipoksemi/airway-hemodinamik problem varsa IMV/VV-ECMO yolu önceliklidir.')}else{$('eccResult').innerHTML=box('good','ECCO₂R için seçilmiş profil oluşmadı','Mevcut girdiler ECCO₂R değerlendirme kapısını açmıyor; NIV/IMV kararı klinik fizyolojiye göre sürdürülmelidir.',`pH ${ph.toFixed(2)}, PaCO₂ ${co2.toFixed(0)}; uygunluk kapıları ${gates?'tam':'tam değil'}; NIV yanıtsızlığı ${noi?'var':'işaretli değil'}.`,'ECCO₂R için tek başına hiperkapni yeterli değildir.') }}
+function assessARDS(){const pa=num('imvPao2'),fio=num('imvFio2'),peep=num('imvPeep');if(!pa||!fio){$('ardsResult').innerHTML=box('warn','Eksik veri','PaO₂ ve FiO₂ girin.','','');return}const pf=pa/fio;const criteria=$('ardsTime').checked&&$('ardsImaging').checked&&$('ardsOrigin').checked&&($('ardsPeep').checked||peep>=5)&&pf<=300; $('ardsCard').classList.toggle('hidden',!criteria);$('nonArdsCard').classList.toggle('hidden',criteria); const sev=pf<=100?'ağır':pf<=200?'orta':'hafif'; $('ardsResult').innerHTML=box(criteria?'warn':'good',criteria?`ARDS kriterleri karşılanıyor — ${sev}`:'ARDS kriterleri karşılanmıyor',criteria?'ARDS ventilasyon stratejisi modülü açıldı.':'Non-ARDS invaziv ventilasyon modülü açıldı.',`P/F ${pf.toFixed(0)}; zamanlama ${$('ardsTime').checked?'✓':'×'}, bilateral görüntü ${$('ardsImaging').checked?'✓':'×'}, köken ${$('ardsOrigin').checked?'✓':'×'}, PEEP≥5 ${($('ardsPeep').checked||peep>=5)?'✓':'×'}.`,'ARDS tanısı tek başına P/F ile konmaz; akut zamanlama + bilateral görüntü + ödem kökeni + oksijenasyon birlikte değerlendirilir.');}
+function currentPBW(){return pbw(num('imvHeight'),$('imvSex').value)}
+function assessNonARDS(){const p=currentPBW(),vt=num('nonVt'),fio=num('nonFio2'),obs=$('obstruct').value==='yes';if(!p){$('nonResult').innerHTML=box('warn','PBW gerekli','Boy girin.','','');return}const target=`${Math.round(6*p)}–${Math.round(8*p)} mL`;let why=`PBW ${p.toFixed(1)} kg; önerilen başlangıç VT 6–8 mL/kg = ${target}.`;if(vt)why+=` Girilen VT ${(vt/p).toFixed(1)} mL/kg.`;let rules=obs?'Obstrüktif fizyoloji: yeterli Te önceliklidir; RR yaklaşık 8–12/dk, I:E yaklaşık 1:3–1:5; ekspiratuar akım yeni inspiryumdan önce sıfıra dönmelidir.':'Non-obstrüktif: VT 6–8 mL/kg PBW; PEEP oksijenasyon/mekanik/hemodinamiye göre; FiO₂ hedef SpO₂/PaO₂’yi sağlayan en düşük değere titre edilir.';$('nonResult').innerHTML=box('good','Non-ARDS başlangıç çerçevesi',`VT hedefi ${target}. PEEP fizyolojik yanıta; FiO₂ hedef oksijenasyona göre titre edilir.`,why,rules)}
+function toggleStrategy(){const tc=$('ardsStrategy').value==='tcav';$('tcavPanel').classList.toggle('hidden',!tc);$('lpvPanel').classList.toggle('hidden',tc)}
+const lowerMap={0.3:[5],0.4:[5,8],0.5:[8,10],0.6:[10],0.7:[10,12,14],0.8:[14],0.9:[14,16,18],1.0:[18,20,22,24]};
+const higherMap={0.3:[5,8,10,12,14],0.4:[14,16],0.5:[16,18,20],0.6:[20],0.7:[20],0.8:[20,22],0.9:[22],1.0:[22,24]};
+function fioKey(f,map){const keys=Object.keys(map).map(Number).sort((a,b)=>a-b);for(const k of keys)if(f<=k+1e-9)return k;return 1.0}
+function nearest(arr,current){if(!current)return arr[0];return arr.reduce((a,b)=>Math.abs(b-current)<Math.abs(a-current)?b:a)}
+function assessLPV(){const p=currentPBW(),pa=num('imvPao2'),fio=num('imvFio2'),currPeep=num('imvPeep'),vt=num('ardsVt'),pl=num('pplat'),tp=num('totalPeep'),rr=num('ardsRr');if(!p||!pa||!fio){$('lpvResult').innerHTML=box('warn','Eksik veri','Boy, PaO₂ ve FiO₂ girin.','','');return}const pf=pa/fio,high=pf<150,map=high?higherMap:lowerMap,k=fioKey(fio,map),opts=map[k],pep=nearest(opts,currPeep),vtkg=vt?vt/p:null,dp=(pl&&tp!=null)?pl-tp:null,crs=(vt&&dp&&dp>0)?vt/dp:null;let danger=false,warns=[];if(pl&&pl>30){danger=true;warns.push('Pplat >30')};if(dp&&dp>15)warns.push('ΔP >15');if(vtkg&&vtkg>8)warns.push('VT >8 mL/kg');if(fio>.6)warns.push('FiO₂ >0,60');if($('expZero').value==='no')warns.push('ekspiratuar akım sıfıra dönmüyor'); let dec=`${high?'Higher PEEP / Lower FiO₂':'Lower PEEP / Higher FiO₂'} tablosu seçildi. FiO₂ ${fio.toFixed(2)} için protokol basamağı ${k.toFixed(2)}; eşleşen PEEP ${opts.join(' / ')} cmH₂O${opts.length>1?`, mevcut PEEP’e en yakın başlangıç ${pep}`:''}.`; if(pf<150)dec+=' Prone pozisyon değerlendirmesi gerekir.';if(fio>.6)dec+=' FiO₂ mümkün olan en kısa sürede, oksijenasyon hedefinden ödün vermeden ≤0,60’a indirilmelidir.'; let why=`P/F ${pf.toFixed(0)}; PBW ${p.toFixed(1)} kg${vtkg?`; VT ${vtkg.toFixed(1)} mL/kg`:''}${dp?`; ΔP ${dp.toFixed(1)} cmH₂O`:''}${crs?`; Crs ${crs.toFixed(1)} mL/cmH₂O`:''}.`;let rule=`P/F <150 → higher-PEEP/lower-FiO₂; P/F ≥150 → lower-PEEP/higher-FiO₂. ARDSNet tablosunda interpolasyon yapılmaz; bir sonraki FiO₂ protokol basamağı kullanılır. VT başlangıç 6 mL/kg PBW, Pplat <30; non-obstrüktif ARDS’de I:E 1:1 seçilebilir, ancak ekspiratuar akım sıfıra dönmelidir.`;if(warns.length)rule+=` Güvenlik uyarıları: ${warns.join(', ')}.`;$('lpvResult').innerHTML=box(danger?'bad':warns.length?'warn':'good','ARDS akciğer koruyucu ventilasyon',dec,why,rule)}
+function assessTCAV(){const sev=$('tcavSeverity').value,prev=num('tcavPrevP'),rr=num('tcavPrevRr'),fpe=num('fpe'),fee=num('fee'),vt=num('tcavVt'),p=currentPBW();const ranges={mild:{ph:'20–24',tl:'0,4–0,6',th:'2–4'},moderate:{ph:'25–29',tl:'0,3–0,5',th:'2–3'},severe:{ph:'26–30',tl:'0,2–0,4',th:'1,5–3'}}[sev];let targetFlow=fpe?fpe*.75:null,term=(fpe&&fee)?100*fee/fpe:null,thCalc=(rr?60/rr:null);let why=`PLow = 0 cmH₂O. PHigh ${prev?`önceki Pplat/PIP civarı (${prev}); `:''}fenotip başlangıç aralığı ${ranges.ph}. TLow başlangıç ${ranges.tl} sn; THigh ${ranges.th} sn.`;if(targetFlow)why+=` FPE ${fpe}: hedef release-sonu akım ≈${targetFlow.toFixed(0)} L/dk (%75).`;if(term)why+=` Girilen akım terminasyonu %${term.toFixed(0)}.`;if(vt&&p)why+=` Release VT ${(vt/p).toFixed(1)} mL/kg PBW.`;let cls=(term&&Math.abs(term-75)>10)?'warn':'good';let dec='TCAV başlangıç parametreleri fizyolojik hedeflere göre ayarlanabilir.';if(term){if(term<70)dec='Ekspirasyon hedefin ötesine uzuyor; TLow’u kısaltmayı değerlendirin.';else if(term>80)dec='Ekspirasyon çok erken sonlanıyor; TLow’u hafif uzatmayı değerlendirin.';else dec='Expiratory flow termination yaklaşık %75 hedefinde.'}$('tcavResult').innerHTML=box(cls,'APRV / TCAV',dec,why,'TCAV’da PLow 0; TLow, peak expiratory flow’un yaklaşık %75’inde release sonlanacak şekilde ayarlanır. Hiperkapniyi düzeltmek için TLow uzatılmaz; gerekirse release VT/PHigh ve release frekansı/THigh değerlendirilir.')} 
+function assessECMO(){
+  const pf=num('ecmoPf'),ph=num('ecmoPh'),co2=num('ecmoPaco2'),pl=num('ecmoPplat'),rr=num('ecmoRr');
+  const d50=num('ecmoDur50'),d80=num('ecmoDur80'),dh=num('ecmoDurHyper');
+  const pre=$('ecmoReversible').checked&&$('ecmoOptimal').checked&&$('ecmoProne').checked;
+  const elsoHyp=pf!==null&&pf<80;
+  const eolia50=pf!==null&&pf<50&&d50!==null&&d50>3;
+  const eolia80=pf!==null&&pf<80&&d80!==null&&d80>6;
+  const eoliaHyper=ph!==null&&co2!==null&&ph<7.25&&co2>=60&&dh!==null&&dh>6&&rr!==null&&rr>=35&&pl!==null&&pl<=30;
+  const timedIndication=eolia50||eolia80||eoliaHyper;
+  const abs=$('ecmoAbsolute').checked,rel=[...document.querySelectorAll('.ecmoRel')].filter(x=>x.checked).length;
+  let cls='good',title='VV-ECMO endikasyonu saptanmadı',dec='Mevcut girdiler zamanlanmış EOLIA çok ağır ARDS kriterlerini karşılamıyor.';
+  let timeReason=[];
+  if(pf!==null&&pf<50) timeReason.push(`P/F <50: ${d50===null?'süre girilmedi':d50+' saat'} (eşik >3 saat)`);
+  if(pf!==null&&pf<80) timeReason.push(`P/F <80: ${d80===null?'süre girilmedi':d80+' saat'} (eşik >6 saat)`);
+  if(ph!==null&&co2!==null&&ph<7.25&&co2>=60) timeReason.push(`hiperkapnik kriter: ${dh===null?'süre girilmedi':dh+' saat'} (eşik >6 saat)`);
+  if(timedIndication&&pre){
+    cls=abs?'bad':'warn';
+    title='VV-ECMO endikasyon kriterleri karşılanıyor';
+    dec=abs?'ECMO endikasyon fizyolojisi ve süre kriteri mevcut; ancak mutlak kontrendikasyon işaretli olduğundan uygunluk desteklenmiyor.':`ELSO çerçevesinde, EOLIA çok ağır ARDS süre kriterlerinden en az biri karşılanıyor. ${rel?rel+' relatif kontrendikasyon bireysel olarak değerlendirilmelidir.':'Belirgin relatif kontrendikasyon işaretlenmedi.'}`;
+  }else if(timedIndication&&!pre){
+    cls='bad'; title='ECMO endikasyon eşiği mevcut — ön koşullar eksik';
+    dec='Zamanlanmış ağır gaz değişim kriteri karşılanıyor; geri döndürülebilirlik/bridge, optimal konvansiyonel tedavi ve prone uygunluğunu tamamlayın.';
+  }else if(elsoHyp){
+    cls='warn'; title='ELSO fizyolojik eşik mevcut — süre kriterini doğrulayın';
+    dec='P/F <80 mmHg mevcut. ECMO uygunluğu açısından yüksek riskli fizyoloji var; EOLIA süre kriterlerini ve optimal ARDS tedavisini belgeleyerek endikasyonu yeniden değerlendirin.';
+  }
+  const why=`${pf!==null?`P/F ${pf.toFixed(0)}; `:''}${ph!==null?`pH ${ph.toFixed(2)}; `:''}${co2!==null?`PaCO₂ ${co2.toFixed(0)}; `:''}${timeReason.length?timeReason.join('; ')+'; ':''}ön koşullar ${pre?'tam':'eksik'}; relatif kontrendikasyon ${rel}; mutlak kontrendikasyon ${abs?'var':'yok'}.`;
+  $('ecmoResult').innerHTML=box(cls,title,dec,why,'ELSO erişkin VV-ECMO kılavuzu ağır, akut ve potansiyel olarak geri döndürülebilir solunum yetersizliğinde ECMO değerlendirmesini destekler. EOLIA çok ağır ARDS süre eşikleri: P/F <50 >3 saat; P/F <80 >6 saat; pH <7,25 + PaCO₂ ≥60 >6 saat. Hiperkapnik kolda optimal MV çerçevesinde RR 35/dk ve sınırlı Pplat dikkate alınır.');
+}
+function resetAll(){
+  document.querySelectorAll('input').forEach(i=>{if(i.type==='checkbox')i.checked=false;else i.value=''});
+  document.querySelectorAll('select').forEach(sel=>sel.selectedIndex=0);
+  ['hfResult','nivResult','eccResult','ardsResult','nonResult','lpvResult','tcavResult','ecmoResult'].forEach(id=>{if($(id))$(id).innerHTML=''});
+  $('hfFlow').value=50; $('hfFio2').value=.50;
+  $('nonArdsCard').classList.add('hidden'); $('ardsCard').classList.add('hidden');
+  updateStartDecision(true);
+}
+window.addEventListener('DOMContentLoaded',()=>{
+  const startIds=['o2device','o2flow','fio2manual','etiology','spo2','pao2','rr0','paco2','ph','stScm','stAbd','stParadox','stAirway','stPeri'];
+  startIds.forEach(id=>{const el=$(id);if(el){el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input',()=>updateStartDecision(true));}});
+  $('startAssessBtn').addEventListener('click',()=>updateStartDecision(true));
+  $('resetBtn').addEventListener('click',resetAll);
+  runSelfTest();
+  updateStartDecision(true);
+});
+
+</script>
+</body></html>
