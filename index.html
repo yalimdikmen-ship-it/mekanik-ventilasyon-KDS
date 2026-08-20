@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b3a53" />
 <link rel="apple-touch-icon" href="icon-192.png" />
 <link rel="manifest" href="manifest.webmanifest" />
-<title>Mekanik Ventilasyon KDS – Deneme v0.1.5</title>
+<title>Mekanik Ventilasyon KDS – Deneme v0.1.13</title>
 <style>
 :root{--bg:#f4f7f9;--card:#fff;--ink:#10212b;--muted:#5d6b73;--line:#d8e1e6;--primary:#0b5b7a;--primary2:#0b3a53;--good:#177245;--warn:#a65d00;--bad:#b42318;--info:#1261a0;--soft:#eef5f8}
 *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.35}
@@ -17,7 +17,7 @@ h2{font-size:17px;margin:0 0 10px;color:var(--primary2)} h3{font-size:15px;margi
 label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}input,select,button,textarea{font:inherit} input[type=number],select{width:100%;padding:10px;border:1px solid #b9c7cf;border-radius:10px;background:#fff;color:var(--ink)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.check{border:1px solid var(--line);padding:8px;border-radius:9px;background:#fbfcfd;font-size:13px}.check input{margin-right:6px}
 button{border:0;border-radius:10px;padding:10px 14px;background:var(--primary);color:#fff;font-weight:650;cursor:pointer}button.secondary{background:#e7eef2;color:var(--primary2)}button.danger{background:#9f1c15}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.result{margin-top:12px;border-left:6px solid var(--info);background:#f4f9fc;padding:13px 14px;border-radius:10px}.result.good{border-color:var(--good);background:#f1faf5}.result.warn{border-color:var(--bad);background:#fff1f0}.result.bad{border-color:var(--bad);background:#ffe9e7}.result h3{margin:0 0 8px;font-size:18px}.result.warn h3,.result.bad h3{color:var(--bad)}.decisionLine{margin-top:8px;font-size:16px;font-weight:750;line-height:1.4}.result.warn .decisionLine,.result.bad .decisionLine{color:#8f1711}.small{font-size:12px;color:var(--muted)}.rule{border-top:1px dashed #cbd5db;margin-top:10px;padding-top:9px;font-size:12px}.result.warn .rule,.result.bad .rule{border-top-color:#dca8a4}.pill{display:inline-block;padding:3px 8px;border-radius:999px;background:#e6f0f5;color:var(--primary2);font-size:12px;font-weight:700;margin:2px}.metric{font-size:22px;font-weight:800;color:var(--primary2)}.motto{margin-top:5px;font-size:14px;font-weight:750;font-style:italic;letter-spacing:.15px;color:#dbeaf0}.headerDisclaimer{margin-top:10px;padding:10px 12px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff16;font-size:12px;line-height:1.45;color:#fff}.headerDisclaimer b{font-size:12.5px}.criticalNote{color:var(--bad);font-weight:800}
+.result{margin-top:12px;border-left:6px solid var(--info);background:#f4f9fc;padding:13px 14px;border-radius:10px}.result.good{border-color:var(--good);background:#f1faf5}.result.warn{border-color:var(--bad);background:#fff1f0}.result.bad{border-color:var(--bad);background:#ffe9e7}.result h3{margin:0 0 8px;font-size:18px}.result.warn h3,.result.bad h3{color:var(--bad)}.decisionLine{margin-top:8px;font-size:16px;font-weight:750;line-height:1.4}.result.warn .decisionLine,.result.bad .decisionLine{color:#8f1711}.small{font-size:12px;color:var(--muted)}.rule{border-top:1px dashed #cbd5db;margin-top:10px;padding-top:9px;font-size:12px}.result.warn .rule,.result.bad .rule{border-top-color:#dca8a4}.result.warn .rule,.result.bad .rule{color:var(--bad);font-size:14px;font-weight:800;background:#ffe6e3;border:1px solid #efaaa5;padding:10px 12px;border-radius:9px}.rule.dangerText{color:var(--bad)!important;font-size:15px!important;font-weight:900!important;line-height:1.4;background:#ffe0dc;border:1px solid #e9958e!important;padding:11px 12px!important;border-radius:9px}.safetyAlert{margin-top:10px;padding:11px 12px;border-radius:9px;background:#ffe0dc;border:1px solid #e9958e;color:var(--bad);font-size:15px;font-weight:900;line-height:1.4}.pill{display:inline-block;padding:3px 8px;border-radius:999px;background:#e6f0f5;color:var(--primary2);font-size:12px;font-weight:700;margin:2px}.metric{font-size:22px;font-weight:800;color:var(--primary2)}.motto{margin-top:5px;font-size:14px;font-weight:750;font-style:italic;letter-spacing:.15px;color:#dbeaf0}.headerDisclaimer{margin-top:10px;padding:10px 12px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff16;font-size:12px;line-height:1.45;color:#fff}.headerDisclaimer b{font-size:12.5px}.criticalNote{color:var(--bad);font-weight:800}
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom)}.nav button{background:#fff;color:#4c5c65;border-radius:0;padding:10px 3px;font-size:10px;font-weight:700}.nav button.active{color:var(--primary);background:#eef6f9}.tab{display:none}.tab.active{display:block}.hidden{display:none!important}.note{padding:9px 10px;border-radius:9px;background:var(--soft);font-size:12px;color:#314854}.dangerText{color:var(--bad);font-weight:750}.warnText{color:var(--warn);font-weight:750}.goodText{color:var(--good);font-weight:750}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.divider{height:1px;background:var(--line);margin:12px 0}.engine{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;background:#fff3f2;border:1px solid #ffd2cf;font-size:12px;font-weight:750}.engine.ok{background:#f1faf5;border-color:#b9e2ca;color:var(--good)}.dot{width:9px;height:9px;border-radius:50%;background:var(--bad);display:inline-block}.engine.ok .dot{background:var(--good)}.metrics4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}.metricbox{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fbfdfe}.metricbox .k{font-size:11px;color:var(--muted)}.metricbox .v{font-size:22px;font-weight:850;color:var(--primary2);margin-top:3px}.metricbox .u{font-size:11px;color:var(--muted)}
 .startSettings{margin-top:12px;border:2px solid #0b5b7a;border-radius:12px;background:#eef8fc;padding:12px 13px}.startSettings.red{border-color:var(--bad);background:#fff0ef}.startSettings h4{margin:0 0 9px;font-size:16px;color:var(--primary2)}.startSettings.red h4{color:var(--bad)}.settingGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.settingItem{background:#fff;border:1px solid #cbdbe3;border-radius:9px;padding:8px 9px}.settingItem .sk{font-size:11px;color:var(--muted);font-weight:700}.settingItem .sv{font-size:15px;font-weight:850;color:var(--primary2);margin-top:2px}.settingFoot{margin-top:9px;font-size:11.5px;color:#425862;line-height:1.4}.sourceList{margin:0;padding-left:20px}.sourceList li{margin:0 0 10px;line-height:1.45}.sourceList a{color:var(--primary);font-weight:700;text-decoration:none}.sourceList a:hover{text-decoration:underline}.sourceTag{display:inline-block;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;background:#e8f1f5;color:var(--primary2);margin-left:4px}
 @media(max-width:680px){.grid,.grid3,.checks,.metrics4,.settingGrid{grid-template-columns:1fr}.card{padding:12px}.metric{font-size:20px}}
@@ -29,7 +29,7 @@ button{border:0;border-radius:10px;padding:10px 14px;background:var(--primary);c
   <h1>Mekanik Ventilasyon Karar Destek Sistemi</h1>
   <div class="motto">Mekanik Ventilasyon Bilim Değil Sanattır</div>
   <div class="headerDisclaimer"><b>Sorumluluk reddi beyanı:</b> Bu karar destek sistemi eğitim ve klinik karar desteği amacıyla hazırlanmıştır; hastaya özgü klinik değerlendirme, kurum protokolleri ve hekim kararının yerini almaz. Öneriler tek başına tedavi talimatı olarak yorumlanmamalıdır. <b>Klinisyen her ventilatör ayarı değişiminden sonra hastanın genel durumunu ve gaz değişimini değerlendirerek uygun gördüğü şekilde ayarları yenilemelidir.</b> Solunum mekaniği, hemodinamik tolerans ve klinik kötüleşme her basamakta yeniden değerlendirilmelidir; acil klinik bulgular KDS önerilerinin önüne geçer.</div>
-  <div class="sub" style="margin-top:7px">Deneme v0.1.5 • Anlık fizyopatolojik değerlendirme • Hasta verisi saklanmaz</div>
+  <div class="sub" style="margin-top:7px">Deneme v0.1.13 • Anlık fizyopatolojik değerlendirme • Hasta verisi saklanmaz</div>
 </header>
 <main>
 <section id="tab-start" class="tab active">
@@ -78,7 +78,7 @@ button{border:0;border-radius:10px;padding:10px 14px;background:var(--primary);c
   </div>
   <div class="card">
     <h2>Başlangıç karar kuralı</h2>
-    <div class="note"><b>Hipoksemik yol:</b> uygun hastada HFNO ilk ileri destek seçeneğidir. <b>Hiperkapnik asidoz:</b> etiyoloji ve kontrendikasyonlar uygun ise NIV önceliklidir. <b>Acil havayolu / tükenme / peri-arrest:</b> IMV değerlendirmesi önceliklidir. Kardiyojenik pulmoner ödemde CPAP/NIV yolu öne çıkar.</div>
+    <div class="note"><b>Hipoksemik yol:</b> uygun hastada HFNO ilk ileri destek seçeneğidir. <b>Hiperkapnik asidoz:</b> etiyoloji ve kontrendikasyonlar uygun ise NIV (BiPAP S/T veya PSV) önceliklidir. <b>Acil havayolu / tükenme / peri-arrest:</b> IMV değerlendirmesi önceliklidir. Kardiyojenik pulmoner ödemde CPAP/NIV yolu öne çıkar.</div>
   </div>
 </section>
 
@@ -115,9 +115,13 @@ button{border:0;border-radius:10px;padding:10px 14px;background:var(--primary);c
       <label class="check"><input class="nivRelative" type="checkbox">Pnömotoraks / yakın üst GIS-havayolu cerrahisi</label>
     </div>
     <div class="divider"></div>
+    <h3>NIV modu ve basınç ayarları</h3>
     <div class="grid3">
-      <div><label>IPAP (cmH₂O)</label><input id="ipap" type="number" min="4" max="40" /></div>
-      <div><label>EPAP/PEEP (cmH₂O)</label><input id="epap" type="number" min="0" max="25" /></div>
+      <div><label>NIV modu</label><select id="nivMode" onchange="toggleNivMode()"><option value="st">BiPAP S/T (bilevel S/T)</option><option value="psv">PSV</option></select></div>
+      <div id="nivStIpap"><label>IPAP (cmH₂O)</label><input id="ipap" type="number" min="4" max="40" oninput="updateNivPressurePreview()" /></div>
+      <div id="nivStEpap"><label>EPAP (cmH₂O)</label><input id="epap" type="number" min="0" max="25" oninput="updateNivPressurePreview()" /></div>
+      <div id="nivPsvPs" class="hidden"><label>Pressure Support / PSV (cmH₂O)</label><input id="nivPs" type="number" min="0" max="30" oninput="updateNivPressurePreview()" /></div>
+      <div id="nivPsvPeep" class="hidden"><label>PEEP (cmH₂O)</label><input id="nivPeep" type="number" min="0" max="25" oninput="updateNivPressurePreview()" /></div>
       <div><label>FiO₂</label><input id="nivFio2" type="number" min="0.21" max="1" step="0.01" /></div>
       <div><label>PaO₂ (mmHg)</label><input id="nivPao2" type="number" min="20" max="700" /></div>
       <div><label>PaCO₂ (mmHg)</label><input id="nivPaco2" type="number" min="10" max="150" /></div>
@@ -129,6 +133,8 @@ button{border:0;border-radius:10px;padding:10px 14px;background:var(--primary);c
       <div><label>Boy (cm)</label><input id="height" type="number" min="120" max="220" /></div>
       <div><label>Cinsiyet (PBW)</label><select id="sex"><option value="m">Erkek</option><option value="f">Kadın</option></select></div>
     </div>
+    <div id="nivPressurePreview" class="note" style="margin-top:10px"><b>Basınç eşdeğerleri:</b> BiPAP S/T için IPAP ve EPAP girin; PSV için PS ve PEEP girin.</div>
+    <div class="small" style="margin-top:6px"><b>Terminoloji:</b> BiPAP S/T’de basınç desteği = IPAP − EPAP. PSV’de eşdeğer üst basınç = PS + PEEP. KDS yüksek destek uyarılarını bu eşdeğer basınçlar üzerinden değerlendirir.</div>
     <h3>Soluma şekli</h3>
     <div class="checks"><label class="check"><input id="nivScm" type="checkbox">SCM aktivasyonu</label><label class="check"><input id="nivAbd" type="checkbox">Abdominal ekspiratuar aktivite</label><label class="check"><input id="nivParadox" type="checkbox">Torakoabdominal paradoks</label><label class="check"><input id="nivNoImprove" type="checkbox">Optimal NIV ≥1 saat; klinik/gazometrik düzelme yok</label></div>
     <div class="actions"><button onclick="assessNIV()">NIV değerlendir</button></div>
@@ -167,15 +173,52 @@ button{border:0;border-radius:10px;padding:10px 14px;background:var(--primary);c
 
   <div id="ardsCard" class="card hidden">
     <h2>ARDS ventilasyon stratejisi</h2>
-    <div class="grid"><div><label>Strateji</label><select id="ardsStrategy" onchange="toggleStrategy()"><option value="lpv">Konvansiyonel akciğer koruyucu ventilasyon</option><option value="tcav">APRV / TCAV</option></select></div><div><label>Konvansiyonel mod</label><select id="ardsMode"><option>VCV</option><option>PCV</option><option>PRVC / dual-control</option></select></div></div>
+    <div class="grid"><div><label>Strateji</label><select id="ardsStrategy" onchange="toggleStrategy()"><option value="lpv">Konvansiyonel akciğer koruyucu ventilasyon</option><option value="tcav">APRV / TCAV</option></select></div><div><label>Önceki / konvansiyonel mod</label><select id="ardsMode" onchange="renderARDSStartRecommendation()"><option>VCV</option><option>PCV</option><option>PRVC / dual-control</option></select></div></div>
     <div id="lpvPanel">
+      <div class="note" style="margin-top:10px"><b>PEEP tablosu kullanıcı tarafından seçilir.</b> KDS yalnız ARDS ağırlığına göre bir seçim önerisi verir; seçimi otomatik olarak değiştirmez.</div>
+      <div class="grid" style="margin-top:10px">
+        <div><label>ARDSNet PEEP / FiO₂ tablosu</label>
+          <select id="peepTable" onchange="renderARDSStartRecommendation()">
+            <option value="">Tabloyu seçin</option>
+            <option value="lower">Lower PEEP / Higher FiO₂</option>
+            <option value="higher">Higher PEEP / Lower FiO₂</option>
+          </select>
+        </div>
+        <div><label>ARDS ağırlığına göre KDS önerisi</label><div id="peepAdvice" class="note">ARDS kriterleri değerlendirildikten sonra öneri burada gösterilir.</div></div>
+      </div>
+      <div id="ardsStartResult"></div>
       <div class="grid3" style="margin-top:10px"><div><label>VT (mL)</label><input id="ardsVt" type="number" /></div><div><label>Pplat (cmH₂O)</label><input id="pplat" type="number" /></div><div><label>Total PEEP (cmH₂O)</label><input id="totalPeep" type="number" /></div><div><label>RR (/dk)</label><input id="ardsRr" type="number" /></div><div><label>I:E</label><select id="ie"><option value="1:1">1:1</option><option value="1:1.5">1:1,5</option><option value="1:2">1:2</option><option value="1:3">1:3</option></select></div><div><label>Ekspiratuar akım sıfıra dönüyor mu?</label><select id="expZero"><option value="yes">Evet</option><option value="no">Hayır</option></select></div></div>
       <div class="checks" style="margin-top:10px"><label class="check"><input id="proneDone" type="checkbox">Prone uygulandı veya kontrendike</label><label class="check"><input id="optimalARDS" type="checkbox">Akciğer koruyucu MV + PEEP/FiO₂ optimize</label></div>
-      <div class="actions"><button onclick="assessLPV()">ARDS ayarlarını değerlendir</button></div><div id="lpvResult"></div>
+      <div class="actions"><button onclick="renderARDSStartRecommendation()">Başlangıç ayar önerisini oluştur</button><button onclick="assessLPV()">Mevcut ARDS ayarlarını değerlendir</button></div><div id="lpvResult"></div>
     </div>
     <div id="tcavPanel" class="hidden">
-      <div class="grid3" style="margin-top:10px"><div><label>ARDS şiddeti</label><select id="tcavSeverity"><option value="mild">Hafif</option><option value="moderate">Orta</option><option value="severe">Ağır</option></select></div><div><label>Önceki Pplat/PIP (cmH₂O)</label><input id="tcavPrevP" type="number" /></div><div><label>Önceki RR (/dk)</label><input id="tcavPrevRr" type="number" /></div><div><label>Peak expiratory flow |FPE| (L/dk)</label><input id="fpe" type="number" /></div><div><label>Release sonu akım |FEE| (L/dk)</label><input id="fee" type="number" /></div><div><label>Release VT (mL)</label><input id="tcavVt" type="number" /></div></div>
-      <div class="actions"><button onclick="assessTCAV()">TCAV başlangıç desteği</button></div><div id="tcavResult"></div>
+      <div class="note" style="margin-top:10px"><b>APRV / TCAV yönlendirme basamağı:</b> Önce başlangıç PHigh, PLow, THigh ve TLow önerisini oluşturun. Ardından ventilatör akım-zaman eğrisi ile TLow'u kişiselleştirin. Bu öneriler 2026 APRV/TCAV uzman konsensüsüne dayanır; klinik kılavuz düzeyinde üstünlük kanıtı olarak yorumlanmamalıdır.</div>
+
+      <div id="tcavGuideStep" style="margin-top:10px">
+        <h3>1 — Başlangıç ayar yönlendirmesi</h3>
+        <div class="grid3">
+          <div><label>ARDS şiddeti</label><select id="tcavSeverity" onchange="renderTCAVGuide()"><option value="mild">Hafif</option><option value="moderate">Orta</option><option value="severe">Ağır</option></select></div>
+          <div><label>Önceki Pplat / PIP (cmH₂O)</label><input id="tcavPrevP" type="number" oninput="renderTCAVGuide()" placeholder="Geçiş yapılıyorsa" /></div>
+          <div><label>Önceki RR (/dk)</label><input id="tcavPrevRr" type="number" oninput="renderTCAVGuide()" placeholder="Geçiş yapılıyorsa" /></div>
+        </div>
+        <div id="tcavGuideResult"></div>
+        <div class="actions">
+          <button onclick="renderTCAVGuide()">Başlangıç ayar önerisini oluştur</button>
+          <button class="secondary" onclick="openTCAVWaveformStep()">Waveform kişiselleştirmesine geç</button>
+        </div>
+      </div>
+
+      <div id="tcavWaveformStep" class="hidden">
+        <h3>2 — TLow waveform kişiselleştirmesi</h3>
+        <div class="note"><b>Akım-zaman eğrisi:</b> 15–30 saniye stabilizasyon sonrası peak expiratory flow (FPE) ölçülür. Release, expiratuar akım FPE'nin yaklaşık %75'ine ulaştığında sonlanacak şekilde TLow ayarlanır.</div>
+        <div class="grid3" style="margin-top:10px">
+          <div><label>Peak expiratory flow |FPE| (L/dk)</label><input id="fpe" type="number" /></div>
+          <div><label>Release sonu akım |FEE| (L/dk)</label><input id="fee" type="number" /></div>
+          <div><label>Release hacmi (mL, opsiyonel)</label><input id="tcavVt" type="number" /></div>
+        </div>
+        <div class="actions"><button onclick="assessTCAV()">Waveform / TCAV ayarlarını değerlendir</button></div>
+        <div id="tcavResult"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -225,6 +268,7 @@ button{border:0;border-radius:10px;padding:10px 14px;background:var(--primary);c
     <h3>ARDS ve invaziv mekanik ventilasyon</h3>
     <ol class="sourceList">
       <li>Matthay MA, et al. <b>A New Global Definition of Acute Respiratory Distress Syndrome.</b> Am J Respir Crit Care Med. 2024;209:37–47. <a href="https://pubmed.ncbi.nlm.nih.gov/37487152/" target="_blank" rel="noopener">PubMed</a> <span class="sourceTag">Global ARDS</span></li>
+      <li>Qadir N, et al. <b>An Update on Management of Adult Patients with Acute Respiratory Distress Syndrome: An Official American Thoracic Society Clinical Practice Guideline.</b> Am J Respir Crit Care Med. 2024;209:24–36. <a href="https://pubmed.ncbi.nlm.nih.gov/38032683/" target="_blank" rel="noopener">PubMed</a> <span class="sourceTag">Higher PEEP: orta-ağır ARDS</span></li>
       <li>NHLBI ARDS Network. <b>ARDSNet ventilation protocol / PEEP–FiO₂ tables.</b> <a href="https://biolincc.nhlbi.nih.gov/media/studies/alta/Protocol.pdf" target="_blank" rel="noopener">Protokol PDF</a> <span class="sourceTag">ARDSNet</span></li>
       <li>Guérin C, et al. <b>Prone positioning in severe acute respiratory distress syndrome.</b> N Engl J Med. 2013;368:2159–2168. <a href="https://pubmed.ncbi.nlm.nih.gov/23688302/" target="_blank" rel="noopener">PubMed</a> <span class="sourceTag">PROSEVA</span></li>
     </ol>
@@ -248,7 +292,7 @@ button{border:0;border-radius:10px;padding:10px 14px;background:var(--primary);c
 const $=id=>document.getElementById(id); const num=id=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:null};
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 function showTab(name,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));$('tab-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
-function box(cls,title,decision,why,rules){return `<div class="result ${cls}"><h3>${title}</h3><div class="decisionLine"><b>Karar:</b> ${decision}</div>${why?`<div style="margin-top:7px"><b>Gerekçe:</b> ${why}</div>`:''}${rules?`<div class="rule"><b>Kullanılan kural:</b> ${rules}</div>`:''}</div>`}
+function box(cls,title,decision,why,rules){let ruleHtml='';if(rules){const marker='Güvenlik uyarıları:';const i=rules.indexOf(marker);if(i>=0){const base=rules.slice(0,i).trim();const safety=rules.slice(i+marker.length).trim();ruleHtml=(base?`<div class="rule"><b>Kullanılan kural:</b> ${base}</div>`:'')+`<div class="safetyAlert"><b>⚠ GÜVENLİK UYARISI:</b> ${safety}</div>`;}else{ruleHtml=`<div class="rule"><b>Kullanılan kural:</b> ${rules}</div>`;}}return `<div class="result ${cls}"><h3>${title}</h3><div class="decisionLine"><b>Karar:</b> ${decision}</div>${why?`<div style="margin-top:7px"><b>Gerekçe:</b> ${why}</div>`:''}${ruleHtml}</div>`}
 function pbw(height,sex){if(!height)return null; return (sex==='f'?45.5:50)+0.91*(height-152.4)}
 function approxFiO2(device,flow,manual){
   if(manual!==null && manual>=0.21 && manual<=1) return {v:manual,note:'Girilen FiO₂ kullanıldı.',warn:''};
@@ -302,7 +346,7 @@ function computeStartState(d){
       support='IMV DEĞERLENDİRMESİ';cls='bad';tab='imv';decision='Belirgin hiperkapnik asidoz ile ağır hipoksemi/yüksek efor birlikte. NIV ile gecikme riskine karşı invaziv ventilasyon gereksinimini değerlendirin.';
       rule='De novo ağır mikst solunum yetersizliğinde NIV başarısızlık riski yüksektir; klinik güvenlik önceliklidir.';
     }else{
-      support='NIV'; cls=d.ph<7.25?'bad':'warn'; tab='niv'; decision='Akut/akut-kronik hiperkapnik respiratuar asidoz mevcut. NIV kontrendikasyonu yoksa NIV öncelikli solunum desteğidir.';
+      support='NIV'; cls=d.ph<7.25?'bad':'warn'; tab='niv'; decision='Akut/akut-kronik hiperkapnik respiratuar asidoz mevcut. NIV kontrendikasyonu yoksa NIV (BiPAP S/T veya PSV) öncelikli solunum desteğidir.';
       rule='PaCO₂ yüksekliği pH ile birlikte değerlendirilir; pH <7,35 respiratuar asidozda NIV yolu açılır.';
     }
     reason.push(`PaCO₂ ${d.co2.toFixed(0)} mmHg`,`pH ${d.ph.toFixed(2)}`); if(hyp)reason.push('eşlik eden hipoksemi'); if(effort)reason.push('artmış solunum eforu');
@@ -359,19 +403,19 @@ function startingSettingsHTML(d,st){
       add('Mod','CPAP'); add('EPAP/PEEP','8 cmH₂O → 8–12'); add('FiO₂',`${target} hedefine göre`); add('Basınç üst uyarısı','EPAP >12: yeniden değerlendir');
       foot='Kardiyojenik pulmoner ödemde hipoksemi baskınsa CPAP uygun başlangıçtır; hemodinami ve oksijenasyon yanıtına göre titre edilir.';
     }else{
-      add('Mod','Bilevel NIV (S/T)'); add('IPAP / EPAP','14 / 6 cmH₂O'); add('FiO₂',`${target} hedefine göre`); add('Yeniden değerlendirme','pH + PaCO₂ + RR + efor');
-      foot='Kardiyojenik ödemle birlikte ventilatuar yetersizlik/hiperkapni varsa bilevel destek düşünülebilir; inspiratuar destek gaz değişimi ve solunum işine göre titre edilir.';
+      add('Mod seçenekleri','BiPAP S/T veya PSV'); add('BiPAP S/T','IPAP / EPAP 14 / 6 cmH₂O'); add('PSV eşdeğeri','PS 8 + PEEP 6 cmH₂O'); add('FiO₂',`${target} hedefine göre`); add('Yeniden değerlendirme','pH + PaCO₂ + RR + efor');
+      foot='Kardiyojenik ödemle birlikte ventilatuar yetersizlik/hiperkapni varsa BiPAP S/T veya PSV kullanılabilir. S/T, backup solunum gereksinimi olduğunda; PSV, yeterli spontan solunumu olan hastada düşünülebilir. Inspiratuar destek gaz değişimi ve solunum işine göre titre edilir.';
     }
   } else if(st.support==='NIV'){
     if(d.eti==='ohs'){
-      add('Mod','S/T'); add('IPAP / EPAP','20 / 8–10 cmH₂O'); add('Backup RR','12–16/dk'); add('Ti','≈1,4 sn');
-      foot='OHS: IPAP çoğu hastada 20–30 cmH₂O düzeyine gerek duyabilir. FiO₂, aşırı oksijenasyondan kaçınarak hedef SpO₂’ye göre titre edilir.';
+      add('Mod seçenekleri','BiPAP S/T veya PSV'); add('BiPAP S/T','IPAP / EPAP 20 / 8–10 cmH₂O'); add('PSV eşdeğeri','PS 10–12 + PEEP 8–10 cmH₂O'); add('S/T backup RR','12–16/dk'); add('Ti','≈1,4 sn');
+      foot='OHS: BiPAP S/T veya PSV seçilebilir; hipoventilasyon/apne riski ya da backup solunum gereksiniminde S/T avantajlıdır. IPAP eşdeğeri çoğu hastada 20–30 cmH₂O düzeyine gerek duyabilir. FiO₂ hedef SpO₂’ye göre titre edilir.';
     }else if(d.eti==='nmd'){
-      add('Mod','S/T'); add('IPAP / EPAP','8 / 4 cmH₂O'); add('Backup RR','12–16/dk'); add('Ti','≈1,4 sn');
-      foot='Nöromüsküler hastalıkta düşük başlangıç basıncı kullanılıp IPAP solunum işi, ekshale VT ve gaz değişimine göre artırılır; genellikle 12–16 cmH₂O IPAP yeterli olabilir.';
+      add('Mod seçenekleri','BiPAP S/T veya PSV'); add('BiPAP S/T','IPAP / EPAP 8 / 4 cmH₂O'); add('PSV eşdeğeri','PS 4 + PEEP 4 cmH₂O'); add('S/T backup RR','12–16/dk'); add('Ti','≈1,4 sn');
+      foot='Nöromüsküler hastalıkta BiPAP S/T veya PSV kullanılabilir; solunum drive’ı yetersiz veya backup solunum gereksinimi olan hastada S/T tercih edilebilir. Basınç desteği solunum işi, ekshale hacim ve gaz değişimine göre artırılır.';
     }else{
-      add('Mod','S/T'); add('IPAP / EPAP','14 / 4 cmH₂O'); add('Backup RR','12–16/dk'); add('Ti','1,0–1,4 sn');
-      foot='KOAH/restriktif göğüs duvarı için başlangıç 14/4 cmH₂O; IPAP 2 cmH₂O basamaklarla klinik/gazometrik yanıta göre artırılabilir. KOAH’ta EPAP obezite/OSA yoksa rutin artırılmaz; FiO₂ hedef SpO₂ %88–92 olacak şekilde minimize edilir.';
+      add('Mod seçenekleri','BiPAP S/T veya PSV'); add('BiPAP S/T','IPAP / EPAP 14 / 4 cmH₂O'); add('PSV eşdeğeri','PS 10 + PEEP 4 cmH₂O'); add('S/T backup RR','12–16/dk'); add('Ti','1,0–1,4 sn');
+      foot='KOAH/restriktif göğüs duvarında BiPAP S/T veya PSV seçilebilir. BiPAP 14/4, PSV için eşdeğer PS 10 + PEEP 4 cmH₂O başlangıç çerçevesidir. Backup solunum gereksiniminde S/T tercih edilebilir; yeterli spontan solunumu olan hastada PSV kullanılabilir. Destek klinik/gazometrik yanıta göre titre edilir.';
     }
   } else {
     // IMV recommendation
@@ -382,8 +426,8 @@ function startingSettingsHTML(d,st){
       add('Mod','VCV / PCV / PRVC'); add('VT',p?`${Math.round(6*p)}–${Math.round(8*p)} mL (6–8 mL/kg PBW)`:'6–8 mL/kg PBW'); add('RR','16–20/dk'); add('PEEP','8–10 cmH₂O başlangıç'); add('FiO₂','1,00 → hedefe göre hızla azalt'); add('Hedef','oksijenasyon + hemodinami');
       foot='PEEP ve FiO₂ hemodinamik tolerans ve oksijenasyon yanıtına göre yeniden ayarlanmalıdır.';
     }else if(d.eti==='deNovo'||(st.pf!==null&&st.pf<=300)){
-      add('Mod','VCV / PCV / PRVC'); add('VT',p?`${Math.round(6*p)} mL (6 mL/kg PBW)`:'6 mL/kg PBW'); add('RR','18–24/dk → pH/PaCO₂’ye göre'); add('I:E','1:1 (obstrüksiyon yoksa)'); add('PEEP','5–8 başlangıç → ARDS ise otomatik ARDSNet'); add('FiO₂','1,00 → hızla titre et');
-      foot='ARDS olasılığı yüksekse entübasyon sonrası ARDS kriterleri hemen değerlendirilir; ARDS doğrulanırsa PEEP/FiO₂ otomatik ARDSNet tablosundan seçilir, Pplat <30 cmH₂O hedeflenir ve FiO₂ mümkün olan en kısa sürede güvenle ≤0,60’a indirilir.';
+      add('Mod','VCV / PCV / PRVC'); add('VT',p?`${Math.round(6*p)} mL (6 mL/kg PBW)`:'6 mL/kg PBW'); add('RR','18–24/dk → pH/PaCO₂’ye göre'); add('I:E','1:1 (obstrüksiyon yoksa)'); add('PEEP','ARDS doğrulanırsa kullanıcı seçimli ARDSNet tablosu'); add('FiO₂','1,00 → hızla titre et');
+      foot='ARDS olasılığı yüksekse entübasyon sonrası ARDS kriterleri hemen değerlendirilir. ARDS doğrulanırsa PEEP/FiO₂ tablosunu kullanıcı seçer; KDS ARDS ağırlığına göre seçim önerisi verir. Pplat <30 cmH₂O hedeflenir ve FiO₂ mümkün olan en kısa sürede güvenle ≤0,60’a indirilir.';
     }else{
       add('Mod','VCV / PCV / PRVC'); add('VT',p?`${Math.round(6*p)}–${Math.round(8*p)} mL (6–8 mL/kg PBW)`:'6–8 mL/kg PBW'); add('RR','16–20/dk'); add('PEEP','5 cmH₂O başlangıç'); add('FiO₂','1,00 → hedefe göre hızla azalt'); add('I:E','≈1:1,5–1:2');
       foot='Bunlar başlangıç ayarlarıdır. Entübasyon sonrası ARDS/non-ARDS, obstrüksiyon, Pplat/ΔP, gaz değişimi ve hemodinamiye göre ayarlar yeniden belirlenmelidir.';
@@ -395,7 +439,8 @@ function renderStartDecision(st){
   const d=getStartData();
   const pills=[]; if(st.f.v!==null)pills.push(`FiO₂ ${st.f.v.toFixed(2)}`); if(st.sf!==null)pills.push(`S/F ${st.sf.toFixed(0)}`); if(st.pf!==null)pills.push(`P/F ${st.pf.toFixed(0)}`); if(d.co2!==null)pills.push(`PaCO₂ ${d.co2.toFixed(0)}`); if(d.ph!==null)pills.push(`pH ${d.ph.toFixed(2)}`); if(d.rr!==null)pills.push(`RR ${d.rr}`);
   $('startResult').className=`result ${st.cls}`;
-  $('startResult').innerHTML=`<h3>Önerilen solunum desteği: ${st.support}</h3><div class="row">${pills.map(x=>`<span class="pill">${x}</span>`).join('')}</div><div class="decisionLine"><b>Karar:</b> ${st.decision}</div>${st.reason.length?`<div style="margin-top:7px"><b>Gerekçe:</b> ${st.reason.join('; ')}.</div>`:''}<div class="rule"><b>Kullanılan kural:</b> ${st.rule}</div>${startingSettingsHTML(d,st)}`;
+  const supportLabel=st.support==='NIV'?'NIV — BiPAP S/T veya PSV':st.support;
+  $('startResult').innerHTML=`<h3>Önerilen solunum desteği: ${supportLabel}</h3><div class="row">${pills.map(x=>`<span class="pill">${x}</span>`).join('')}</div><div class="decisionLine"><b>Karar:</b> ${st.decision}</div>${st.reason.length?`<div style="margin-top:7px"><b>Gerekçe:</b> ${st.reason.join('; ')}.</div>`:''}<div class="rule"><b>Kullanılan kural:</b> ${st.rule}</div>${startingSettingsHTML(d,st)}`;
 }
 function updateStartDecision(showDecision=true){const st=computeStartState(getStartData());renderStartMetrics(st);if(showDecision)renderStartDecision(st);return st}
 function runSelfTest(){
@@ -407,18 +452,160 @@ function runSelfTest(){
 
 function assessHFNO(){const fio=num('hfFio2'),sp=num('hfSpo2'),rr=num('hfRr'),pa=num('hfPao2'); if(!fio||!sp||!rr){$('hfResult').innerHTML=box('warn','Eksik veri','FiO₂, SpO₂ ve RR girin.','','');return} const rox=(sp/fio)/rr,pf=pa?pa/fio:null; const effort=[$('hfScm').checked,$('hfAbd').checked,$('hfParadox').checked,$('hfMental').checked].filter(Boolean).length; let high=false,low=false,rule='ROX tek başına entübasyon kararı değildir; klinik solunum eforu ile birlikte yorumlanır.'; const t=$('hfTime').value;if(t==='2')high=rox<2.85; if(t==='6')high=rox<3.47;if(t==='12')high=rox<3.85;if(['2','6','12'].includes(t))low=rox>=4.88; let cls='warn',dec='HFNO yanıtını oksijenasyon + RR + SCM/WOB birlikte değerlendirin.'; if($('hfParadox').checked||$('hfMental').checked){cls='bad';dec='İleri solunum yetersizliği/tükenme alarmı: HFNO’yu artırmak yerine destek eskalasyonu ve IMV gereksinimini değerlendirin.'} else if(high||effort>=2){cls='bad';dec='HFNO başarısızlığı açısından yüksek risk: yüksek efor/ROX riski nedeniyle eskalasyon gereksinimini değerlendirin.'} else if(low&&effort===0){cls='good';dec='Mevcut anlık veriler HFNO toleransı/yanıtı lehine; hedef SpO₂’yi sağlayan en düşük FiO₂ ile sürdürün.'} const why=`ROX ${rox.toFixed(2)}${pf?`, P/F ${pf.toFixed(0)}`:''}; SCM ${$('hfScm').checked?'+':'−'}, abdominal aktivite ${$('hfAbd').checked?'+':'−'}, paradoks ${$('hfParadox').checked?'+':'−'}.`; $('hfResult').innerHTML=box(cls,'HFNO değerlendirmesi',dec,why,rule)}
 function hacor(hr,ph,gcs,pf,rr){let s=0;if(hr>120)s+=1;if(ph<7.25)s+=4;else if(ph<7.30)s+=3;else if(ph<7.35)s+=2;if(gcs<=10)s+=10;else if(gcs<=12)s+=5;else if(gcs<=14)s+=2;if(pf<=100)s+=6;else if(pf<=125)s+=5;else if(pf<=150)s+=4;else if(pf<=175)s+=3;else if(pf<=200)s+=2;if(rr>=46)s+=4;else if(rr>=41)s+=3;else if(rr>=36)s+=2;else if(rr>=31)s+=1;return s}
-function assessNIV(){const majors=[...document.querySelectorAll('.nivMajor')].filter(x=>x.checked).length,rels=[...document.querySelectorAll('.nivRelative')].filter(x=>x.checked).length; const ip=num('ipap'),ep=num('epap'),fio=num('nivFio2'),pa=num('nivPao2'),ph=num('nivPh'),co2=num('nivPaco2'),hr=num('nivHr'),rr=num('nivRr'),gcs=num('nivGcs'),vt=num('nivVt'),h=num('height'); if(majors){$('nivResult').innerHTML=box('bad','NIV güvenlik kapısı','Majör kontrendikasyon mevcut: NIV ile invaziv havayolunu geciktirmeyin; IMV gereksinimini değerlendirin.',`${majors} majör kontrendikasyon işaretli.`,'Majör NIV kontrendikasyonu diğer skor/ayarların önüne geçer.');return} if([ip,ep,fio,pa,ph,hr,rr,gcs].some(v=>v===null)){$('nivResult').innerHTML=box('warn','Eksik veri','IPAP, EPAP, FiO₂, PaO₂, pH, HR, RR ve GCS girin.','','');return} const ps=ip-ep,pf=pa/fio,p=pbw(h,$('sex').value),vtkg=(vt&&p)?vt/p:null,hs=hacor(hr,ph,gcs,pf,rr); const highP=ip>=25||ep>=10,eff=$('nivScm').checked||$('nivAbd').checked||$('nivParadox').checked; let risk=0;if(pf<150)risk++;if(highP)risk++;if(eff)risk++;if(vtkg&&vtkg>9)risk++;if(hs>5)risk+=2;if(rels)risk++; let cls='good',dec='NIV için anlık fizyolojik yanıt kabul edilebilir görünüyor; klinik izlem sürdürülmeli.'; if($('nivParadox').checked||gcs<=10){cls='bad';dec='NIV başarısızlığı/IMV yönünde güçlü güvenlik sinyali.'} else if(risk>=4){cls='bad';dec='NIV başarısızlığı açısından yüksek risk. Daha fazla basınç artırmak yerine IMV gereksinimini değerlendirin.'} else if(risk>=2){cls='warn';dec='NIV başarısızlığı riski artmış; optimizasyon ve erken yeniden değerlendirme gerekir.'} const why=`P/F ${pf.toFixed(0)}; IPAP/EPAP ${ip}/${ep} (PSV ${ps.toFixed(0)}); HACOR ${hs}; ${vtkg?`VTe ${vtkg.toFixed(1)} mL/kg PBW; `:''}SCM ${$('nivScm').checked?'+':'−'}${rels?`; ${rels} göreceli kontrendikasyon/advers özellik`:''}.`; let extra='';if(ep<4)extra+=' EPAP <4: tek devre/ekshalasyon portlu NIV sistemlerinde CO₂ rebreathing riski açısından ayarı gözden geçirin.';if(highP)extra+=' IPAP ≥25 ve/veya EPAP ≥10 yüksek destek yeniden değerlendirme eşiğidir; tek başına entübasyon eşiği değildir.';if(hs>5)extra+=' HACOR >5 (özellikle 1. saatte) yüksek NIV başarısızlığı riski göstergesidir.'; $('nivResult').innerHTML=box(cls,'NIV değerlendirmesi',dec,why,`P/F + NIV basınç gereksinimi + soluma paterni/VTe + HACOR birlikte değerlendirilir.${extra}`)}
+function toggleNivMode(){
+  const psv=$('nivMode').value==='psv';
+  $('nivStIpap').classList.toggle('hidden',psv); $('nivStEpap').classList.toggle('hidden',psv);
+  $('nivPsvPs').classList.toggle('hidden',!psv); $('nivPsvPeep').classList.toggle('hidden',!psv);
+  updateNivPressurePreview();
+}
+function getNivPressures(){
+  const mode=$('nivMode').value;
+  if(mode==='psv'){const ps=num('nivPs'),peep=num('nivPeep'); return {mode,ip:(ps!==null&&peep!==null)?ps+peep:null,ep:peep,ps,modeLabel:'PSV'};}
+  const ip=num('ipap'),ep=num('epap'); return {mode,ip,ep,ps:(ip!==null&&ep!==null)?ip-ep:null,modeLabel:'BiPAP S/T'};
+}
+function updateNivPressurePreview(){
+  const q=getNivPressures(); let txt='';
+  if(q.mode==='psv'){txt=(q.ps===null||q.ep===null)?'<b>Basınç eşdeğerleri:</b> PS ve PEEP girin.':`<b>PSV:</b> PS ${q.ps.toFixed(0)} + PEEP ${q.ep.toFixed(0)} → eşdeğer IPAP ${q.ip.toFixed(0)} cmH₂O; EPAP eşdeğeri ${q.ep.toFixed(0)} cmH₂O.`;}
+  else {txt=(q.ip===null||q.ep===null)?'<b>Basınç eşdeğerleri:</b> IPAP ve EPAP girin.':`<b>BiPAP S/T:</b> IPAP ${q.ip.toFixed(0)} − EPAP ${q.ep.toFixed(0)} → basınç desteği (PS) ${q.ps.toFixed(0)} cmH₂O.`;}
+  $('nivPressurePreview').innerHTML=txt;
+}
+function assessNIV(){const majors=[...document.querySelectorAll('.nivMajor')].filter(x=>x.checked).length,rels=[...document.querySelectorAll('.nivRelative')].filter(x=>x.checked).length; const q=getNivPressures(),ip=q.ip,ep=q.ep,ps=q.ps,fio=num('nivFio2'),pa=num('nivPao2'),ph=num('nivPh'),co2=num('nivPaco2'),hr=num('nivHr'),rr=num('nivRr'),gcs=num('nivGcs'),vt=num('nivVt'),h=num('height'); if(majors){$('nivResult').innerHTML=box('bad','NIV güvenlik kapısı','Majör kontrendikasyon mevcut: NIV ile invaziv havayolunu geciktirmeyin; IMV gereksinimini değerlendirin.',`${majors} majör kontrendikasyon işaretli.`,'Majör NIV kontrendikasyonu diğer skor/ayarların önüne geçer.');return} if([ip,ep,ps,fio,pa,ph,hr,rr,gcs].some(v=>v===null)){const need=q.mode==='psv'?'PS, PEEP':'IPAP, EPAP';$('nivResult').innerHTML=box('warn','Eksik veri',`${need}, FiO₂, PaO₂, pH, HR, RR ve GCS girin.`,'','');return} if(ps<0){$('nivResult').innerHTML=box('bad','Basınç ayarı geçersiz','IPAP, EPAP’tan düşük olamaz.','','BiPAP S/T’de PS = IPAP − EPAP pozitif olmalıdır.');return} const pf=pa/fio,p=pbw(h,$('sex').value),vtkg=(vt&&p)?vt/p:null,hs=hacor(hr,ph,gcs,pf,rr); const highP=ip>=25||ep>=10||ps>=20,eff=$('nivScm').checked||$('nivAbd').checked||$('nivParadox').checked; let risk=0;if(pf<150)risk++;if(highP)risk++;if(eff)risk++;if(vtkg&&vtkg>9)risk++;if(hs>5)risk+=2;if(rels)risk++; let cls='good',dec='NIV için anlık fizyolojik yanıt kabul edilebilir görünüyor; klinik izlem sürdürülmeli.'; if($('nivParadox').checked||gcs<=10){cls='bad';dec='NIV başarısızlığı/IMV yönünde güçlü güvenlik sinyali.'} else if(risk>=4){cls='bad';dec='NIV başarısızlığı açısından yüksek risk. Daha fazla basınç artırmak yerine IMV gereksinimini değerlendirin.'} else if(risk>=2){cls='warn';dec='NIV başarısızlığı riski artmış; optimizasyon ve erken yeniden değerlendirme gerekir.'} const pressureText=q.mode==='psv'?`PSV: PS/PEEP ${ps}/${ep} (eşdeğer IPAP ${ip})`:`BiPAP S/T: IPAP/EPAP ${ip}/${ep} (PS ${ps})`; const why=`P/F ${pf.toFixed(0)}; ${pressureText}; HACOR ${hs}; ${vtkg?`VTe ${vtkg.toFixed(1)} mL/kg PBW; `:''}SCM ${$('nivScm').checked?'+':'−'}${rels?`; ${rels} göreceli kontrendikasyon/advers özellik`:''}.`; let extra='';if(ep<4)extra+=' EPAP/PEEP <4: tek devre/ekshalasyon portlu NIV sistemlerinde CO₂ rebreathing riski açısından ayarı gözden geçirin.';if(highP)extra+=' Eşdeğer IPAP ≥25 ve/veya EPAP/PEEP ≥10 ve/veya PS ≥20 yüksek destek yeniden değerlendirme eşiğidir; tek başına entübasyon eşiği değildir.';if(hs>5)extra+=' HACOR >5 (özellikle 1. saatte) yüksek NIV başarısızlığı riski göstergesidir.'; $('nivResult').innerHTML=box(cls,'NIV değerlendirmesi',dec,why,`Mod terminolojisi normalize edilerek P/F + basınç gereksinimi + soluma paterni/VTe + HACOR birlikte değerlendirilir.${extra}`)}
 function assessECCO2R(){const ph=num('nivPh'),co2=num('nivPaco2'),pf=(num('nivPao2')&&num('nivFio2'))?num('nivPao2')/num('nivFio2'):null,noi=$('nivNoImprove').checked; const gates=['eccAirway','eccStable','eccReversible','eccAnticoag','eccAccess','eccHypox'].every(id=>$(id).checked); if(ph===null||co2===null){$('eccResult').innerHTML=box('warn','Eksik veri','NIV pH ve PaCO₂ değerlerini girin.','','');return} const trigger=(ph<=7.25)||(ph<7.30&&noi); if(trigger&&noi&&gates){$('eccResult').innerHTML=box('warn','ECCO₂R değerlendirme profili mevcut','Seçilmiş hastada ECCO₂R uygunluğu değerlendirilebilir; rutin NIV başarısızlığı tedavisi değildir.',`pH ${ph.toFixed(2)}, PaCO₂ ${co2.toFixed(0)}${pf?`, P/F ${pf.toFixed(0)}`:''}; optimal NIV’ye rağmen düzelme yok; güvenlik/uygunluk kapıları olumlu.`,'pH ≤7,25 veya 7,25–7,30 bölgesinde NIV yanıtsızlığı bir değerlendirme eşiğidir; mutlak endikasyon değildir. Ağır hipoksemi/airway-hemodinamik problem varsa IMV/VV-ECMO yolu önceliklidir.')}else{$('eccResult').innerHTML=box('good','ECCO₂R için seçilmiş profil oluşmadı','Mevcut girdiler ECCO₂R değerlendirme kapısını açmıyor; NIV/IMV kararı klinik fizyolojiye göre sürdürülmelidir.',`pH ${ph.toFixed(2)}, PaCO₂ ${co2.toFixed(0)}; uygunluk kapıları ${gates?'tam':'tam değil'}; NIV yanıtsızlığı ${noi?'var':'işaretli değil'}.`,'ECCO₂R için tek başına hiperkapni yeterli değildir.') }}
-function assessARDS(){const pa=num('imvPao2'),fio=num('imvFio2'),peep=num('imvPeep');if(!pa||!fio){$('ardsResult').innerHTML=box('warn','Eksik veri','PaO₂ ve FiO₂ girin.','','');return}const pf=pa/fio;const criteria=$('ardsTime').checked&&$('ardsImaging').checked&&$('ardsOrigin').checked&&($('ardsPeep').checked||peep>=5)&&pf<=300; $('ardsCard').classList.toggle('hidden',!criteria);$('nonArdsCard').classList.toggle('hidden',criteria); const sev=pf<=100?'ağır':pf<=200?'orta':'hafif'; $('ardsResult').innerHTML=box(criteria?'warn':'good',criteria?`ARDS kriterleri karşılanıyor — ${sev}`:'ARDS kriterleri karşılanmıyor',criteria?'ARDS ventilasyon stratejisi modülü açıldı.':'Non-ARDS invaziv ventilasyon modülü açıldı.',`P/F ${pf.toFixed(0)}; zamanlama ${$('ardsTime').checked?'✓':'×'}, bilateral görüntü ${$('ardsImaging').checked?'✓':'×'}, köken ${$('ardsOrigin').checked?'✓':'×'}, PEEP≥5 ${($('ardsPeep').checked||peep>=5)?'✓':'×'}.`,'ARDS tanısı tek başına P/F ile konmaz; akut zamanlama + bilateral görüntü + ödem kökeni + oksijenasyon birlikte değerlendirilir.');}
+function assessARDS(){const pa=num('imvPao2'),fio=num('imvFio2'),peep=num('imvPeep');if(!pa||!fio){$('ardsResult').innerHTML=box('warn','Eksik veri','PaO₂ ve FiO₂ girin.','','');return}const pf=pa/fio;const criteria=$('ardsTime').checked&&$('ardsImaging').checked&&$('ardsOrigin').checked&&($('ardsPeep').checked||peep>=5)&&pf<=300; $('ardsCard').classList.toggle('hidden',!criteria);$('nonArdsCard').classList.toggle('hidden',criteria); const sev=pf<=100?'ağır':pf<=200?'orta':'hafif'; $('ardsResult').innerHTML=box(criteria?'warn':'good',criteria?`ARDS kriterleri karşılanıyor — ${sev}`:'ARDS kriterleri karşılanmıyor',criteria?'ARDS ventilasyon stratejisi modülü açıldı. PEEP tablosunu kullanıcı seçer; KDS yalnız ARDS ağırlığına göre öneri verir.':'Non-ARDS invaziv ventilasyon modülü açıldı.',`P/F ${pf.toFixed(0)}; zamanlama ${$('ardsTime').checked?'✓':'×'}, bilateral görüntü ${$('ardsImaging').checked?'✓':'×'}, köken ${$('ardsOrigin').checked?'✓':'×'}, PEEP≥5 ${($('ardsPeep').checked||peep>=5)?'✓':'×'}.`,'ARDS tanısı tek başına P/F ile konmaz; akut zamanlama + bilateral görüntü + ödem kökeni + oksijenasyon birlikte değerlendirilir.'); if(criteria){updatePeepAdvice();renderARDSStartRecommendation();}}
 function currentPBW(){return pbw(num('imvHeight'),$('imvSex').value)}
 function assessNonARDS(){const p=currentPBW(),vt=num('nonVt'),fio=num('nonFio2'),obs=$('obstruct').value==='yes';if(!p){$('nonResult').innerHTML=box('warn','PBW gerekli','Boy girin.','','');return}const target=`${Math.round(6*p)}–${Math.round(8*p)} mL`;let why=`PBW ${p.toFixed(1)} kg; önerilen başlangıç VT 6–8 mL/kg = ${target}.`;if(vt)why+=` Girilen VT ${(vt/p).toFixed(1)} mL/kg.`;let rules=obs?'Obstrüktif fizyoloji: yeterli Te önceliklidir; RR yaklaşık 8–12/dk, I:E yaklaşık 1:3–1:5; ekspiratuar akım yeni inspiryumdan önce sıfıra dönmelidir.':'Non-obstrüktif: VT 6–8 mL/kg PBW; PEEP oksijenasyon/mekanik/hemodinamiye göre; FiO₂ hedef SpO₂/PaO₂’yi sağlayan en düşük değere titre edilir.';$('nonResult').innerHTML=box('good','Non-ARDS başlangıç çerçevesi',`VT hedefi ${target}. PEEP fizyolojik yanıta; FiO₂ hedef oksijenasyona göre titre edilir.`,why,rules)}
-function toggleStrategy(){const tc=$('ardsStrategy').value==='tcav';$('tcavPanel').classList.toggle('hidden',!tc);$('lpvPanel').classList.toggle('hidden',tc)}
+function toggleStrategy(){
+  const tc=$('ardsStrategy').value==='tcav';
+  $('tcavPanel').classList.toggle('hidden',!tc);
+  $('lpvPanel').classList.toggle('hidden',tc);
+  if(tc){
+    const pa=num('imvPao2'),fio=num('imvFio2');
+    if(pa&&fio){
+      const pf=pa/fio;
+      $('tcavSeverity').value=pf<=100?'severe':pf<=200?'moderate':'mild';
+    }
+    $('tcavWaveformStep').classList.add('hidden');
+    renderTCAVGuide();
+  }
+}
 const lowerMap={0.3:[5],0.4:[5,8],0.5:[8,10],0.6:[10],0.7:[10,12,14],0.8:[14],0.9:[14,16,18],1.0:[18,20,22,24]};
 const higherMap={0.3:[5,8,10,12,14],0.4:[14,16],0.5:[16,18,20],0.6:[20],0.7:[20],0.8:[20,22],0.9:[22],1.0:[22,24]};
 function fioKey(f,map){const keys=Object.keys(map).map(Number).sort((a,b)=>a-b);for(const k of keys)if(f<=k+1e-9)return k;return 1.0}
 function nearest(arr,current){if(!current)return arr[0];return arr.reduce((a,b)=>Math.abs(b-current)<Math.abs(a-current)?b:a)}
-function assessLPV(){const p=currentPBW(),pa=num('imvPao2'),fio=num('imvFio2'),currPeep=num('imvPeep'),vt=num('ardsVt'),pl=num('pplat'),tp=num('totalPeep'),rr=num('ardsRr');if(!p||!pa||!fio){$('lpvResult').innerHTML=box('warn','Eksik veri','Boy, PaO₂ ve FiO₂ girin.','','');return}const pf=pa/fio,high=pf<150,map=high?higherMap:lowerMap,k=fioKey(fio,map),opts=map[k],pep=nearest(opts,currPeep),vtkg=vt?vt/p:null,dp=(pl&&tp!=null)?pl-tp:null,crs=(vt&&dp&&dp>0)?vt/dp:null;let danger=false,warns=[];if(pl&&pl>30){danger=true;warns.push('Pplat >30')};if(dp&&dp>15)warns.push('ΔP >15');if(vtkg&&vtkg>8)warns.push('VT >8 mL/kg');if(fio>.6)warns.push('FiO₂ >0,60');if($('expZero').value==='no')warns.push('ekspiratuar akım sıfıra dönmüyor'); let dec=`${high?'Higher PEEP / Lower FiO₂':'Lower PEEP / Higher FiO₂'} tablosu seçildi. FiO₂ ${fio.toFixed(2)} için protokol basamağı ${k.toFixed(2)}; eşleşen PEEP ${opts.join(' / ')} cmH₂O${opts.length>1?`, mevcut PEEP’e en yakın başlangıç ${pep}`:''}.`; if(pf<150)dec+=' Prone pozisyon değerlendirmesi gerekir.';if(fio>.6)dec+=' FiO₂ mümkün olan en kısa sürede, oksijenasyon hedefinden ödün vermeden ≤0,60’a indirilmelidir.'; let why=`P/F ${pf.toFixed(0)}; PBW ${p.toFixed(1)} kg${vtkg?`; VT ${vtkg.toFixed(1)} mL/kg`:''}${dp?`; ΔP ${dp.toFixed(1)} cmH₂O`:''}${crs?`; Crs ${crs.toFixed(1)} mL/cmH₂O`:''}.`;let rule=`P/F <150 → higher-PEEP/lower-FiO₂; P/F ≥150 → lower-PEEP/higher-FiO₂. ARDSNet tablosunda interpolasyon yapılmaz; bir sonraki FiO₂ protokol basamağı kullanılır. VT başlangıç 6 mL/kg PBW, Pplat <30; non-obstrüktif ARDS’de I:E 1:1 seçilebilir, ancak ekspiratuar akım sıfıra dönmelidir.`;if(warns.length)rule+=` Güvenlik uyarıları: ${warns.join(', ')}.`;$('lpvResult').innerHTML=box(danger?'bad':warns.length?'warn':'good','ARDS akciğer koruyucu ventilasyon',dec,why,rule)}
-function assessTCAV(){const sev=$('tcavSeverity').value,prev=num('tcavPrevP'),rr=num('tcavPrevRr'),fpe=num('fpe'),fee=num('fee'),vt=num('tcavVt'),p=currentPBW();const ranges={mild:{ph:'20–24',tl:'0,4–0,6',th:'2–4'},moderate:{ph:'25–29',tl:'0,3–0,5',th:'2–3'},severe:{ph:'26–30',tl:'0,2–0,4',th:'1,5–3'}}[sev];let targetFlow=fpe?fpe*.75:null,term=(fpe&&fee)?100*fee/fpe:null,thCalc=(rr?60/rr:null);let why=`PLow = 0 cmH₂O. PHigh ${prev?`önceki Pplat/PIP civarı (${prev}); `:''}fenotip başlangıç aralığı ${ranges.ph}. TLow başlangıç ${ranges.tl} sn; THigh ${ranges.th} sn.`;if(targetFlow)why+=` FPE ${fpe}: hedef release-sonu akım ≈${targetFlow.toFixed(0)} L/dk (%75).`;if(term)why+=` Girilen akım terminasyonu %${term.toFixed(0)}.`;if(vt&&p)why+=` Release VT ${(vt/p).toFixed(1)} mL/kg PBW.`;let cls=(term&&Math.abs(term-75)>10)?'warn':'good';let dec='TCAV başlangıç parametreleri fizyolojik hedeflere göre ayarlanabilir.';if(term){if(term<70)dec='Ekspirasyon hedefin ötesine uzuyor; TLow’u kısaltmayı değerlendirin.';else if(term>80)dec='Ekspirasyon çok erken sonlanıyor; TLow’u hafif uzatmayı değerlendirin.';else dec='Expiratory flow termination yaklaşık %75 hedefinde.'}$('tcavResult').innerHTML=box(cls,'APRV / TCAV',dec,why,'TCAV’da PLow 0; TLow, peak expiratory flow’un yaklaşık %75’inde release sonlanacak şekilde ayarlanır. Hiperkapniyi düzeltmek için TLow uzatılmaz; gerekirse release VT/PHigh ve release frekansı/THigh değerlendirilir.')} 
+function ardsSeverityFromPf(pf){return pf<=100?'severe':pf<=200?'moderate':'mild'}
+function peepAdviceForPf(pf){
+  const sev=ardsSeverityFromPf(pf);
+  if(sev==='mild') return {suggest:'lower',label:'Hafif ARDS',text:'Başlangıç için Lower PEEP / Higher FiO₂ tablosu genellikle uygundur. Higher PEEP rutin olarak gerekli değildir; bireysel recruitability ve oksijenasyon yanıtı önemlidir.'};
+  if(sev==='moderate') return {suggest:'higher',label:'Orta ARDS',text:'Higher PEEP / Lower FiO₂ tablosu düşünülebilir ve KDS bunu başlangıç tercihi olarak önerir. ATS 2024, orta-ağır ARDS’de lower PEEP yerine higher PEEP stratejisini koşullu olarak önermektedir; hemodinami ve akciğer mekaniği ile doğrulayın.'};
+  return {suggest:'higher',label:'Ağır ARDS',text:'Higher PEEP / Lower FiO₂ tablosu başlangıç için önerilir; ancak PEEP yanıtı mekanik ve hemodinamik olarak doğrulanmalıdır. Ağır ARDS’de prone pozisyon ayrıca güçlü şekilde değerlendirilmelidir.'};
+}
+function updatePeepAdvice(){
+  const pa=num('imvPao2'),fio=num('imvFio2');
+  if(!pa||!fio){$('peepAdvice').innerHTML='PaO₂ ve FiO₂ girildiğinde ARDS ağırlığına göre öneri gösterilir.';return}
+  const pf=pa/fio,a=peepAdviceForPf(pf),chosen=$('peepTable').value;
+  $('peepAdvice').innerHTML=`<b>${a.label} • P/F ${pf.toFixed(0)}</b><br>${a.text}<br><span class="${chosen&&chosen!==a.suggest?'warnText':'goodText'}">${chosen?`Kullanıcı seçimi: ${chosen==='higher'?'Higher PEEP / Lower FiO₂':'Lower PEEP / Higher FiO₂'}.`:`Önerilen seçim: ${a.suggest==='higher'?'Higher PEEP / Lower FiO₂':'Lower PEEP / Higher FiO₂'}. Nihai seçim kullanıcıya aittir.`}</span>`;
+}
+function renderARDSStartRecommendation(){
+  const p=currentPBW(),pa=num('imvPao2'),fio=num('imvFio2'),currPeep=num('imvPeep'),table=$('peepTable').value,mode=$('ardsMode').value,obs=$('obstruct').value==='yes';
+  updatePeepAdvice();
+  if(!p||!pa||!fio){$('ardsStartResult').innerHTML=box('warn','Başlangıç ayarı için eksik veri','Boy, PaO₂ ve FiO₂ girin.','','');return}
+  if(!table){$('ardsStartResult').innerHTML=box('warn','PEEP tablosunu seçin','KDS önerisini dikkate alarak Lower veya Higher PEEP/FiO₂ tablosundan birini kullanıcı seçmelidir.','','PEEP tablosu otomatik seçilmez.');return}
+  const pf=pa/fio,map=table==='higher'?higherMap:lowerMap,k=fioKey(fio,map),opts=map[k],pep=nearest(opts,currPeep),vt=Math.round(6*p),a=peepAdviceForPf(pf);
+  let peepText=opts.length===1?`${opts[0]} cmH₂O`:`${opts.join(' / ')} cmH₂O protokol basamakları`;
+  if(currPeep!==null)peepText+=` • mevcut PEEP’e en yakın: ${pep}`;
+  const ie=obs?'1:2–1:4; Te yeterli olmalı':'1:1 başlangıç';
+  const rr=obs?'10–14/dk → auto-PEEP/PaCO₂’ye göre':'20/dk başlangıç; 18–24/dk, pH/PaCO₂’ye göre';
+  let modeRule=mode==='VCV'?`VCV: VT ${vt} mL hedefle; akımı I:E ve ekspirasyon süresine göre ayarla.`:mode.startsWith('PCV')?`PCV: inspiratuar sürücü basıncını gerçekleşen VT ≈${vt} mL (6 mL/kg PBW) olacak şekilde titre et.`:`PRVC/dual-control: hedef VT ${vt} mL; gerçekleşen VT, Pplat ve ΔP yine denetlenir.`;
+  const warning=fio>0.60?'<div class="rule dangerText">FiO₂ >0,60: oksijenasyon hedefinden ödün vermeden mümkün olan en kısa sürede ≤0,60’a azaltmayı hedefleyin.</div>':'';
+  const prone=pf<150?'<div class="rule dangerText">P/F <150: prone pozisyon endikasyonunu değerlendirin.</div>':'';
+  $('ardsStartResult').innerHTML=`<div class="startSettings ${pf<150?'red':''}"><h4>Konvansiyonel akciğer koruyucu ventilasyon — başlangıç önerisi</h4><div class="settingGrid">
+    <div class="settingItem"><span>Mod</span><b>${mode}</b></div>
+    <div class="settingItem"><span>VT</span><b>${vt} mL (6 mL/kg PBW)</b></div>
+    <div class="settingItem"><span>RR</span><b>${rr}</b></div>
+    <div class="settingItem"><span>I:E</span><b>${ie}</b></div>
+    <div class="settingItem"><span>PEEP stratejisi</span><b>${table==='higher'?'Higher PEEP / Lower FiO₂':'Lower PEEP / Higher FiO₂'}</b></div>
+    <div class="settingItem"><span>PEEP</span><b>${peepText}</b></div>
+    <div class="settingItem"><span>FiO₂</span><b>${fio.toFixed(2)} → PaO₂ 70–90 / SpO₂ 92–96 hedefine göre</b></div>
+    <div class="settingItem"><span>Basınç güvenliği</span><b>Pplat &lt;30; ΔP mümkün olduğunca düşük</b></div>
+  </div><div class="settingFoot">${modeRule}<br>${a.label}: ${a.text}<br>PEEP artışı sonrası Crs, ΔP, oksijenasyon ve hemodinamik tolerans yeniden değerlendirilmelidir.<br><b>Oksijenasyon hedefi:</b> erişkin invaziv ventilasyonda SpO₂ 92–96% veya PaO₂ 70–90 mmHg. ARDSNet PEEP/FiO₂ tablolarının tarihsel protokol hedefi daha düşüktür (SpO₂ 88–95% / PaO₂ 55–80 mmHg); bu KDS tabloları başlangıç PEEP stratejisi için kullanır, FiO₂ ise güncel oksijenasyon hedefine göre titre edilir.</div>${warning}${prone}</div>`;
+}
+function assessLPV(){const p=currentPBW(),pa=num('imvPao2'),fio=num('imvFio2'),currPeep=num('imvPeep'),vt=num('ardsVt'),pl=num('pplat'),tp=num('totalPeep'),rr=num('ardsRr'),table=$('peepTable').value;if(!p||!pa||!fio){$('lpvResult').innerHTML=box('warn','Eksik veri','Boy, PaO₂ ve FiO₂ girin.','','');return}if(!table){$('lpvResult').innerHTML=box('warn','PEEP tablosu seçilmedi','Mevcut ayarları ARDSNet tablosuyla karşılaştırmak için kullanıcı Lower veya Higher PEEP/FiO₂ tablosunu seçmelidir.','','KDS tabloyu otomatik seçmez.');return}const pf=pa/fio,map=table==='higher'?higherMap:lowerMap,k=fioKey(fio,map),opts=map[k],pep=nearest(opts,currPeep),vtkg=vt?vt/p:null,dp=(pl&&tp!=null)?pl-tp:null,crs=(vt&&dp&&dp>0)?vt/dp:null;let danger=false,warns=[];if(pl&&pl>30){danger=true;warns.push('Pplat >30')};if(dp&&dp>15)warns.push('ΔP >15');if(vtkg&&vtkg>8)warns.push('VT >8 mL/kg');if(fio>.6)warns.push('FiO₂ >0,60');if($('expZero').value==='no')warns.push('ekspiratuar akım sıfıra dönmüyor');let dec=`Kullanıcının seçtiği ${table==='higher'?'Higher PEEP / Lower FiO₂':'Lower PEEP / Higher FiO₂'} tablosu kullanılıyor. FiO₂ ${fio.toFixed(2)} için protokol basamağı ${k.toFixed(2)}; eşleşen PEEP ${opts.join(' / ')} cmH₂O${opts.length>1?`, mevcut PEEP’e en yakın ${pep}`:''}.`;if(pf<150)dec+=' Prone pozisyon değerlendirmesi gerekir.';if(fio>.6)dec+=' FiO₂ mümkün olan en kısa sürede, oksijenasyon hedefinden ödün vermeden ≤0,60’a indirilmelidir.';let why=`P/F ${pf.toFixed(0)}; PBW ${p.toFixed(1)} kg${vtkg?`; VT ${vtkg.toFixed(1)} mL/kg`:''}${dp?`; ΔP ${dp.toFixed(1)} cmH₂O`:''}${crs?`; Crs ${crs.toFixed(1)} mL/cmH₂O`:''}.`;const a=peepAdviceForPf(pf);let rule=`PEEP tablosu kullanıcı tarafından seçilir. KDS önerisi: ${a.label} için ${a.suggest==='higher'?'Higher PEEP / Lower FiO₂':'Lower PEEP / Higher FiO₂'}. ARDSNet tablosunda interpolasyon yapılmaz; bir sonraki FiO₂ protokol basamağı kullanılır. VT başlangıç 6 mL/kg PBW, Pplat <30; non-obstrüktif ARDS’de I:E 1:1 seçilebilir, ancak ekspiratuar akım sıfıra dönmelidir.`;if(warns.length)rule+=` Güvenlik uyarıları: ${warns.join(', ')}.`;$('lpvResult').innerHTML=box(danger?'bad':warns.length?'warn':'good','ARDS akciğer koruyucu ventilasyon',dec,why,rule)}
+function tcavRanges(sev){
+  return {
+    mild:{label:'Hafif ARDS',ph:[20,24],tl:[0.4,0.6],th:[2,4]},
+    moderate:{label:'Orta ARDS',ph:[25,29],tl:[0.3,0.5],th:[2,3]},
+    severe:{label:'Ağır ARDS',ph:[26,30],tl:[0.2,0.4],th:[1.5,3]}
+  }[sev];
+}
+function renderTCAVGuide(){
+  const sev=$('tcavSeverity').value,r=tcavRanges(sev),prev=num('tcavPrevP'),rr=num('tcavPrevRr'),mode=$('ardsMode').value;
+  const tlMid=(r.tl[0]+r.tl[1])/2;
+  let pHighText=`${r.ph[0]}–${r.ph[1]} cmH₂O`;
+  let pRule=`APRV primer mod olarak başlanıyorsa ${r.label} için PHigh ${r.ph[0]}–${r.ph[1]} cmH₂O.`;
+  if(prev!==null){
+    pHighText=`≈ ${prev.toFixed(0)} cmH₂O`;
+    if(mode==='VCV') pRule=`VCV'den geçişte PHigh başlangıcı önceki Pplat'a eşitlenir. Girilen Pplat: ${prev.toFixed(0)} cmH₂O.`;
+    else pRule=`${mode} modundan geçişte PHigh başlangıcı önceki PIP civarında seçilir. Girilen PIP: ${prev.toFixed(0)} cmH₂O.`;
+  }
+  let thText=`${r.th[0].toString().replace('.',',')}–${r.th[1].toString().replace('.',',')} sn`;
+  let thRule=`APRV primer mod olarak başlanıyorsa ${r.label} için THigh ${thText}.`;
+  if(rr!==null&&rr>0){
+    const th=Math.max(0.5,60/rr-tlMid);
+    thText=`≈ ${th.toFixed(1).replace('.',',')} sn`;
+    thRule=`Konvansiyonel moddan geçişte THigh ≈ 60/RR − TLow. RR ${rr.toFixed(0)}/dk ve başlangıç TLow orta değeri ${tlMid.toFixed(2).replace('.',',')} sn ile THigh ≈ ${th.toFixed(1).replace('.',',')} sn.`;
+  }
+  const tlText=`${r.tl[0].toString().replace('.',',')}–${r.tl[1].toString().replace('.',',')} sn`;
+  $('tcavGuideResult').innerHTML=`<div class="startSettings red"><h4>APRV / TCAV — önerilen başlangıç ayarları</h4><div class="settingGrid">
+    <div class="settingItem"><div class="sk">PHigh</div><div class="sv">${pHighText}</div></div>
+    <div class="settingItem"><div class="sk">PLow</div><div class="sv">0 cmH₂O</div></div>
+    <div class="settingItem"><div class="sk">THigh</div><div class="sv">${thText}</div></div>
+    <div class="settingItem"><div class="sk">TLow</div><div class="sv">${tlText}</div></div>
+  </div><div class="settingFoot"><b>PHigh:</b> ${pRule}<br><b>PLow:</b> 0 cmH₂O; kısa TLow nedeniyle gerçek end-ekspiratuar basınç sıfıra düşmez (time-controlled PEEP).<br><b>THigh:</b> ${thRule}<br><b>TLow:</b> Bu yalnız ilk zaman aralığıdır; birkaç soluk sonra waveform ile FPE × 0,75 = FEE hedefinde kişiselleştirilmelidir.</div><div class="safetyAlert">⚠ GÜVENLİK UYARISI: PaCO₂'yi düşürmek amacıyla TLow'u uzatıp expiratuar akım terminasyonunu %75 hedefinin altına taşımayın. Hiperkapni varsa önce release hacmi/PHigh ve release frekansı/THigh değerlendirilmelidir.</div></div>`;
+}
+function openTCAVWaveformStep(){
+  renderTCAVGuide();
+  $('tcavWaveformStep').classList.remove('hidden');
+  $('tcavWaveformStep').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function assessTCAV(){
+  const sev=$('tcavSeverity').value,r=tcavRanges(sev),fpe=num('fpe'),fee=num('fee'),vt=num('tcavVt'),p=currentPBW();
+  if(!fpe){
+    $('tcavResult').innerHTML=box('warn','Waveform verisi gerekli','Peak expiratory flow (FPE) değerini girin.','','TLow kişiselleştirmesi FPE × 0,75 = FEE hedefiyle yapılır.');
+    return;
+  }
+  const targetFlow=fpe*.75,term=fee?100*fee/fpe:null;
+  let why=`FPE ${fpe.toFixed(0)} L/dk → hedef FEE ≈${targetFlow.toFixed(0)} L/dk (%75).`;
+  if(term!==null)why+=` Girilen release-sonu akım terminasyonu %${term.toFixed(0)}.`;
+  const relKg=(vt&&p)?vt/p:null;
+  if(relKg!==null)why+=` Release hacmi ${relKg.toFixed(1)} mL/kg PBW.`;
+  let cls='warn',dec=`TLow'u expiratuar akım yaklaşık ${targetFlow.toFixed(0)} L/dk iken release sonlanacak şekilde ayarlayın.`;
+  let extraRules=[];
+  if(term!==null){
+    if(term<70){cls='bad';dec='Ekspirasyon hedefin ötesine uzuyor; TLow’u kısaltın.';}
+    else if(term>80){cls='warn';dec='Ekspirasyon çok erken sonlanıyor; TLow’u hafif uzatın.';}
+    else {cls='good';dec='Expiratory flow termination yaklaşık %75 hedefinde.';}
+  }
+  if(relKg!==null){
+    if(relKg<4){
+      cls='warn';
+      extraRules.push(`Release hacmi ${relKg.toFixed(1)} mL/kg PBW (<4): PHigh’ı yaklaşık 2 cmH₂O artırmayı ve gaz değişimi/mekaniği yeniden değerlendirmeyi düşünün; hedef release hacmi yaklaşık 5–6 mL/kg PBW olabilir.`);
+    } else if(relKg>6){
+      if(term!==null && term<70){
+        extraRules.push(`Release hacmi ${relKg.toFixed(1)} mL/kg PBW (>6) ve FEE/FPE %${term.toFixed(0)} (<%75): önce TLow’u kısaltarak akım terminasyonunu yaklaşık %75’e getirin.`);
+      } else if(term!==null && term>=70 && term<=80){
+        cls='warn';
+        extraRules.push(`Release hacmi ${relKg.toFixed(1)} mL/kg PBW (>6) fakat akım terminasyonu yaklaşık %75: tek başına hacim nedeniyle PLow artırmayın. Kompliyans/overdistansiyon bulguları varsa PHigh’ı 2–3 cmH₂O azaltmayı ve TLow’u yeniden %75 hedefinde ayarlamayı değerlendirin.`);
+      } else {
+        extraRules.push(`Release hacmi ${relKg.toFixed(1)} mL/kg PBW (>6): önce FEE/FPE oranını doğrulayın. PLow 0 cmH₂O’da kalmalıdır; hacmi azaltmak için PLow artırılmaz.`);
+      }
+    } else {
+      extraRules.push(`Release hacmi ${relKg.toFixed(1)} mL/kg PBW: 4–6 mL/kg PBW aralığında; waveform ve klinik yanıtla birlikte değerlendirin.`);
+    }
+  }
+  let rule=`Başlangıç TLow aralığı ${r.tl[0].toString().replace('.',',')}–${r.tl[1].toString().replace('.',',')} sn; nihai TLow sabit süreye göre değil FPE'nin yaklaşık %75'inde ekspirasyonu sonlandıracak şekilde ayarlanır. Hiperkapniyi düzeltmek için TLow uzatılmaz. PLow = 0 cmH₂O olarak korunur; release hacmini azaltmak amacıyla PLow artırılmaz.`;
+  if(extraRules.length) rule+=` ${extraRules.join(' ')}`;
+  $('tcavResult').innerHTML=box(cls,'APRV / TCAV waveform değerlendirmesi',dec,why,rule);
+}
 function assessECMO(){
   const pf=num('ecmoPf'),ph=num('ecmoPh'),co2=num('ecmoPaco2'),pl=num('ecmoPplat'),rr=num('ecmoRr');
   const d50=num('ecmoDur50'),d80=num('ecmoDur80'),dh=num('ecmoDurHyper');
@@ -451,9 +638,9 @@ function assessECMO(){
 function resetAll(){
   document.querySelectorAll('input').forEach(i=>{if(i.type==='checkbox')i.checked=false;else i.value=''});
   document.querySelectorAll('select').forEach(sel=>sel.selectedIndex=0);
-  ['hfResult','nivResult','eccResult','ardsResult','nonResult','lpvResult','tcavResult','ecmoResult'].forEach(id=>{if($(id))$(id).innerHTML=''});
+  ['hfResult','nivResult','eccResult','ardsResult','nonResult','lpvResult','tcavGuideResult','tcavResult','ecmoResult'].forEach(id=>{if($(id))$(id).innerHTML=''});
   $('hfFlow').value=50; $('hfFio2').value=.50;
-  $('nonArdsCard').classList.add('hidden'); $('ardsCard').classList.add('hidden');
+  $('nonArdsCard').classList.add('hidden'); $('ardsCard').classList.add('hidden'); if($('tcavWaveformStep'))$('tcavWaveformStep').classList.add('hidden');
   updateStartDecision(true);
 }
 window.addEventListener('DOMContentLoaded',()=>{
